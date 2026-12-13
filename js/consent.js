@@ -13,7 +13,7 @@
   // КОНФИГУРАЦИЯ СЧЁТЧИКОВ (заполните позже, когда пришлёте ID)
   // =========================================================================
   window.CIRCLEPRO_ANALYTICS = window.CIRCLEPRO_ANALYTICS || {
-    yandexMetrikaId: null, // например: 98765432
+    yandexMetrikaId: 115063244,
     ga4MeasurementId: null // например: "G-XXXXXXXXXX"
   };
 
@@ -79,13 +79,17 @@
       k.async = 1;
       k.src = r;
       a.parentNode.insertBefore(k, a);
-    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + id, "ym");
 
     window.ym(id, "init", {
+      ssr: true,
+      webvisor: true,
       clickmap: true,
-      trackLinks: true,
+      ecommerce: "dataLayer",
+      referrer: document.referrer,
+      url: location.href,
       accurateTrackBounce: true,
-      webvisor: false
+      trackLinks: true
     });
   }
 
