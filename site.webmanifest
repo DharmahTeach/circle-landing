@@ -1,0 +1,22 @@
+{
+  "name": "CirclePro — студия кружочков в Telegram",
+  "short_name": "CirclePro",
+  "description": "Бот @CircleProRobot превращает видео из галереи и голосовые в стильные Telegram-кружочки 640×640 с субтитрами, аудиоволной и ИИ-режиссёром.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9FC",
+  "theme_color": "#7C5CFF",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
