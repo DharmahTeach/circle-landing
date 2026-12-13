@@ -112,8 +112,15 @@
       ad_personalization: prefs.marketing ? "granted" : "denied"
     });
 
+    var ymId = window.CIRCLEPRO_ANALYTICS.yandexMetrikaId;
+    if (ymId) {
+      window["disableYaCounter" + ymId] = !prefs.analytics;
+      if (prefs.analytics && typeof window.ym !== "function") {
+        loadYandexMetrika(ymId);
+      }
+    }
+
     if (prefs.analytics) {
-      loadYandexMetrika(window.CIRCLEPRO_ANALYTICS.yandexMetrikaId);
       loadGA4(window.CIRCLEPRO_ANALYTICS.ga4MeasurementId);
     }
   }
@@ -125,13 +132,13 @@
       if (!target) return;
       var goal = target.getAttribute("data-goal");
       var consent = readConsent();
-      if (!goal || !consent || !consent.analytics) return;
+      if (!goal || (consent && consent.analytics === false)) return;
 
       var ymId = window.CIRCLEPRO_ANALYTICS.yandexMetrikaId;
       if (ymId && typeof window.ym === "function") {
         window.ym(ymId, "reachGoal", goal);
       }
-      if (window.CIRCLEPRO_ANALYTICS.ga4MeasurementId && typeof window.gtag === "function") {
+      if (consent && consent.analytics && window.CIRCLEPRO_ANALYTICS.ga4MeasurementId && typeof window.gtag === "function") {
         window.gtag("event", goal, {
           event_category: "telegram_bot",
           event_label: "CircleProRobot"
