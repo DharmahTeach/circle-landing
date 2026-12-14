@@ -52,6 +52,33 @@
 
   <link rel="stylesheet" href="/css/styles.css">
 
+  <!-- Google Tag Manager (GTM-TZ4NLBT5) + Google Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var analyticsState = "denied";
+      var marketingState = "denied";
+      try {
+        var saved = JSON.parse(localStorage.getItem("circlepro_cookie_consent_v1") || "null");
+        if (saved && saved.analytics === true) analyticsState = "granted";
+        if (saved && saved.marketing === true) marketingState = "granted";
+      } catch (e) {}
+      gtag("consent", "default", {
+        ad_storage: marketingState,
+        ad_user_data: marketingState,
+        ad_personalization: marketingState,
+        analytics_storage: analyticsState,
+        functionality_storage: "granted",
+        security_storage: "granted",
+        wait_for_update: 500
+      });
+    })();
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TZ4NLBT5"></script>
+  <!-- /Google Tag Manager -->
+
   <!-- Yandex.Metrika counter (with opt-out guard from cookie settings) -->
   <script type="text/javascript">
     try {

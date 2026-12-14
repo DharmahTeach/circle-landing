@@ -14,26 +14,18 @@
   // =========================================================================
   window.CIRCLEPRO_ANALYTICS = window.CIRCLEPRO_ANALYTICS || {
     yandexMetrikaId: 115063244,
-    ga4MeasurementId: null // например: "G-XXXXXXXXXX"
+    gtmContainerId: "GTM-TZ4NLBT5",
+    ga4MeasurementId: null // при необходимости, если GA4 не внутри GTM
   };
 
   var STORAGE_KEY = "circlepro_cookie_consent_v1";
   var loaded = { ym: false, ga4: false };
 
-  // Google Consent Mode v2 — безопасное состояние по умолчанию до выбора
+  // Google Consent Mode v2 (default уже задан в <head> до загрузки GTM)
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
   };
-  window.gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-    analytics_storage: "denied",
-    functionality_storage: "granted",
-    security_storage: "granted",
-    wait_for_update: 500
-  });
 
   function readConsent() {
     try {
@@ -137,6 +129,13 @@
       var ymId = window.CIRCLEPRO_ANALYTICS.yandexMetrikaId;
       if (ymId && typeof window.ym === "function") {
         window.ym(ymId, "reachGoal", goal);
+      }
+      if (window.dataLayer && Array.isArray(window.dataLayer)) {
+        window.dataLayer.push({
+          event: goal,
+          event_category: "telegram_bot",
+          event_label: "CircleProRobot"
+        });
       }
       if (consent && consent.analytics && window.CIRCLEPRO_ANALYTICS.ga4MeasurementId && typeof window.gtag === "function") {
         window.gtag("event", goal, {
