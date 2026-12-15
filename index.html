@@ -137,14 +137,15 @@
         "description": "Telegram-бот для конвертации видео из галереи, готовых кружочков и голосовых сообщений в нативные видеосообщения 640×640 с караоке-субтитрами, живой аудиоволной, сменой голоса, удалением шума и пауз, фильтрами и ИИ-режиссёром.",
         "featureList": [
           "Конвертация видео из галереи в Telegram-кружочек 640×640 до 60 секунд",
-          "Коррекция HDR-видео с iPhone и Android",
-          "Превращение голосовых сообщений и аудио в кружочек с живой аудиоволной",
-          "Автоматические караоке-субтитры по речи с переводом на любой язык",
-          "ИИ-режиссёр с пониманием кадров и текстовых пожеланий",
-          "Смена голоса: Алиса (женский), Дмитрий (мужской), Ребёнок, Демон, Бурундук, Робот, Рация",
-          "Визуальные фильтры: VHS 90-х, Ч/Б Нуар, Кино, Неон",
-          "Студийная очистка голоса от шума и автовырезание пауз",
-          "Бумеранг, Реверс и ускорение до 2.0x"
+          "Умное слежение за лицом (Face Track) и режим без обрезки поверх размытого фона",
+          "Превращение голосовых сообщений и аудио в кружочек с живой волной, круговым спектром или эквалайзером",
+          "Автоматические караоке-субтитры по речи с подсветкой слов и переводом на любой язык",
+          "ИИ-режиссёр с пониманием кадров и интерактивным конструктором промптов",
+          "14 голосовых эффектов: Алиса, Дмитрий, Ребёнок, Подкаст, Автотюн, 8D-звук, Анонимный, Демон, Бурундук, Робот, Рация, Мегафон, Под водой, Пещера",
+          "16 визуальных вайбов и 3D LUT: Y2K 2000-е, Глитч, VHS 90-х, Kodak 35mm, Teal & Orange, Киберпанк, Холодный эдит, Закат, Нуар, Рыбий глаз, Комикс, Скетч, Пиксель-арт",
+          "AI-портрет: боке-размытие фона, Color Pop, студийный фон, авто-блюр/пикселизация лица",
+          "Студийная очистка голоса от шума, автовырезание пауз и 2-проходная стабилизация",
+          "Slowed + Reverb, Бумеранг (со звуком и без), Реверс и скорость 0.5x–2.0x"
         ],
         "offers": [
           {
@@ -292,6 +293,7 @@
       </a>
 
       <nav class="main-nav" aria-label="Основная навигация" data-main-nav>
+        <a href="#builder">Конструктор</a>
         <a href="#features">Возможности</a>
         <a href="#how-it-works">Как работает</a>
         <a href="#pricing">Тарифы</a>
@@ -453,6 +455,101 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE PROMPT & EFFECTS MASTER -->
+    <section class="section builder-section" id="builder" aria-labelledby="builder-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Интерактивный конструктор промпта</span>
+          <h2 id="builder-title">Соберите идеальную комбинацию эффектов</h2>
+          <p>Выбирайте совместимые эффекты из всей библиотеки студии — мастер сам защитит от конфликтов, покажет живой предпросмотр и соберёт готовый промпт для бота.</p>
+        </div>
+
+        <div class="builder-recipes-wrap">
+          <span class="builder-recipes-label">Готовые рецепты в 1 клик:</span>
+          <div class="builder-recipes" data-builder-recipes></div>
+        </div>
+
+        <div class="builder-shell">
+          <div class="builder-controls">
+            <div class="builder-formats" data-builder-formats></div>
+            <div class="builder-aspect-wrap" data-builder-aspect-wrap hidden>
+              <span class="panel-sub-label">Соотношение сторон видео:</span>
+              <div class="chip-btn-row" data-builder-aspects></div>
+            </div>
+
+            <div class="builder-tabs" role="tablist" aria-label="Категории эффектов" data-builder-tabs></div>
+            <div class="builder-toast" role="status" aria-live="polite" data-builder-toast></div>
+            <div class="builder-panel" data-builder-panel></div>
+          </div>
+
+          <aside class="builder-studio" aria-label="Предпросмотр и готовый промпт">
+            <div class="studio-preview-top">
+              <span class="tier-pill tier-pill-free" data-builder-tier>✨ Бесплатно</span>
+              <span class="speed-pill" data-builder-speed>⚡ Молниеносно</span>
+            </div>
+
+            <div class="builder-preview-box">
+              <div class="builder-stage" data-builder-stage data-fmt="circle" data-ar="orig" data-vis="none" data-framing="crop" data-bg="none" data-fblur="none" data-wf="none" data-wftheme="neon" data-slowed="0">
+                <div class="b-bg-layer"></div>
+                <div class="b-subject">
+                  <div class="b-avatar">
+                    <div class="b-head"></div>
+                    <div class="b-shoulders"></div>
+                    <div class="b-face-mask" data-builder-face hidden></div>
+                  </div>
+                </div>
+                <div class="b-hud" data-builder-hud hidden>REC ● 00:00:08</div>
+                <div class="b-wave-overlay" data-builder-wave hidden>
+                  <div class="b-wave-ring"></div>
+                  <div class="b-wave-bars">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="b-voice-bubble" data-builder-voice-preview hidden>
+                  <span class="b-voice-play">▶</span>
+                  <span class="b-voice-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="b-voice-dur">0:14</span>
+                </div>
+                <div class="b-sub-pill" data-builder-sub hidden>Субтитры <span class="karaoke-pop">точно</span> в такт</div>
+              </div>
+            </div>
+
+            <div class="builder-active-chips" data-builder-chips></div>
+
+            <label class="builder-prompt-label" for="builder-prompt-output">Готовый промпт для ИИ-режиссёра:</label>
+            <textarea id="builder-prompt-output" class="builder-prompt-textarea" rows="3" readonly data-builder-prompt></textarea>
+
+            <div class="builder-actions">
+              <button type="button" class="btn btn-primary builder-btn-copy" data-builder-copy>📋 Скопировать промпт</button>
+              <a class="btn btn-brand builder-btn-open"
+                 href="https://t.me/CircleProRobot?start=p_base"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-builder-open
+                 data-goal="open_bot_builder">
+                🚀 Открыть рецепт в боте
+              </a>
+            </div>
+            <div class="builder-actions-foot">
+              <span>Можно вставить промпт в чат или сразу передать рецепт по кнопке</span>
+              <button type="button" class="builder-reset-btn" data-builder-reset>↺ Сбросить</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="builder-mobile-bar" data-builder-mobile-bar>
+          <button type="button" class="btn btn-primary btn-sm" data-builder-mobile-copy>📋 Скопировать</button>
+          <a class="btn btn-brand btn-sm"
+             href="https://t.me/CircleProRobot?start=p_base"
+             target="_blank"
+             rel="noopener noreferrer"
+             data-builder-mobile-open>
+            🚀 В бот
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- FEATURES (BENTO) -->
     <section class="section section-alt" id="features">
       <div class="container">
@@ -498,17 +595,16 @@
           </article>
 
           <article class="bento-card">
-            <span class="card-tag">PRO · 7 голосов</span>
-            <h3>Смена голоса в видео и войсах</h3>
-            <p>Реалистичная смена тембра на женский, мужской или детский голос, а также мемные эффекты. Работает на видеокружочках, видео и голосовых.</p>
+            <span class="card-tag">PRO · 14 голосов и аудио</span>
+            <h3>Смена голоса, Подкаст, Автотюн и 8D</h3>
+            <p>Реалистичные тембры Алиса, Дмитрий, Ребёнок и Анонимный, студийный «Подкаст», мягкий Автотюн, объёмный 8D-звук, Мегафон, Пещера и мемные голоса.</p>
             <div class="chip-row">
-              <span class="chip">Алиса (жен.)</span>
-              <span class="chip">Дмитрий (муж.)</span>
-              <span class="chip">Ребёнок</span>
-              <span class="chip">Демон</span>
-              <span class="chip">Бурундук</span>
-              <span class="chip">Робот</span>
-              <span class="chip">Рация</span>
+              <span class="chip">Алиса / Дмитрий</span>
+              <span class="chip">Подкаст</span>
+              <span class="chip">Автотюн</span>
+              <span class="chip">8D-звук</span>
+              <span class="chip">Анонимный</span>
+              <span class="chip">Демон / Робот</span>
             </div>
           </article>
 
@@ -538,16 +634,16 @@
           </article>
 
           <article class="bento-card bento-side">
-            <span class="card-tag">Вайбы и монтаж</span>
-            <h3>Фильтры, Бумеранг и Реверс</h3>
-            <p>Задайте настроение ролику в одно нажатие: плёночное зерно VHS 90-х, контрастное Кино, яркий Неон, чёрно-белый Нуар, зацикленный Бумеранг (до 15 сек) или перемотка задом наперёд.</p>
+            <span class="card-tag">16 вайбов, 3D LUT и ИИ-кадр</span>
+            <h3>Y2K, Глитч, Боке, Face Track и 3D LUT</h3>
+            <p>Киноплёнка Kodak 35mm, Teal &amp; Orange, Киберпанк, Y2K со штампом REC, TikTok-глитч, Slowed+Reverb, портретное боке, авто-блюр лица и слежение за лицом.</p>
             <div class="chip-row">
-              <span class="chip">VHS 90-х</span>
-              <span class="chip">Кино</span>
-              <span class="chip">Неон</span>
-              <span class="chip">Нуар</span>
-              <span class="chip">Бумеранг</span>
-              <span class="chip">Реверс</span>
+              <span class="chip">Y2K / Глитч</span>
+              <span class="chip">3D LUT</span>
+              <span class="chip">Slowed+Reverb</span>
+              <span class="chip">Боке / Face Track</span>
+              <span class="chip">Блюр лица</span>
+              <span class="chip">Бумеранг / Реверс</span>
             </div>
           </article>
         </div>
@@ -824,6 +920,7 @@
         <div>
           <div class="footer-title">Разделы</div>
           <ul class="footer-links">
+            <li><a href="#builder">Конструктор</a></li>
             <li><a href="#features">Возможности</a></li>
             <li><a href="#how-it-works">Как работает</a></li>
             <li><a href="#pricing">Тарифы</a></li>
@@ -851,6 +948,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
+  <script src="/js/builder.js" defer></script>
   <script src="/js/consent.js" defer></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115063244" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 </body>
