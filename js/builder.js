@@ -1235,7 +1235,7 @@
         selectedBarEl.hidden = false;
         selectedBarEl.innerHTML = "";
         var headRow = el("div", "selected-bar-head");
-        headRow.appendChild(el("span", "selected-bar-title", "Выбрано (нажмите ×, чтобы отключить):"));
+        headRow.appendChild(el("span", "selected-bar-title", "Выбрано (нажмите ×):"));
         var clearAllBtn = el("button", "selected-bar-clear", "Очистить всё");
         clearAllBtn.type = "button";
         clearAllBtn.addEventListener("click", function () {
