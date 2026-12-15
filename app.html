@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CirclePro — Конструктор эффектов</title>
+  <meta name="theme-color" content="#110f24">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="webapp-mode">
+  <main id="builder" class="webapp-main" data-webapp="1" aria-label="Конструктор эффектов CirclePro">
+    <header class="webapp-header">
+      <div class="webapp-brand">
+        <img src="/assets/logo.png" alt="CirclePro" width="32" height="32">
+        <div>
+          <strong>Circle<span class="brand-pro">Pro</span></strong>
+          <span>Конструктор эффектов</span>
+        </div>
+      </div>
+      <button type="button" class="webapp-reset-pill" data-builder-reset>↺ Сбросить</button>
+    </header>
+
+    <div class="webapp-container">
+      <div class="builder-recipes-wrap">
+        <span class="builder-recipes-label">Готовые рецепты в 1 тап:</span>
+        <div class="builder-recipes" data-builder-recipes></div>
+      </div>
+
+      <div class="builder-shell">
+        <div class="builder-controls">
+          <div class="builder-formats" data-builder-formats></div>
+          <div class="builder-aspect-wrap" data-builder-aspect-wrap hidden>
+            <span class="panel-sub-label">Соотношение сторон видео:</span>
+            <div class="chip-btn-row" data-builder-aspects></div>
+          </div>
+
+          <div class="builder-tabs" role="tablist" aria-label="Категории эффектов" data-builder-tabs></div>
+          <div class="builder-toast" role="status" aria-live="polite" data-builder-toast></div>
+          <div class="builder-panel" data-builder-panel></div>
+        </div>
+
+        <aside class="builder-studio" aria-label="Предпросмотр и результат">
+          <div class="studio-preview-top">
+            <span class="tier-pill tier-pill-free" data-builder-tier>✨ Бесплатно</span>
+            <span class="speed-pill" data-builder-speed>⚡ Молниеносно</span>
+          </div>
+
+          <div class="builder-preview-box">
+            <div class="builder-stage" data-builder-stage data-fmt="circle" data-ar="orig" data-vis="none" data-framing="crop" data-bg="none" data-fblur="none" data-wf="none" data-wftheme="neon" data-slowed="0">
+              <div class="b-bg-layer"></div>
+              <div class="b-subject">
+                <div class="b-avatar">
+                  <div class="b-head"></div>
+                  <div class="b-shoulders"></div>
+                  <div class="b-face-mask" data-builder-face hidden></div>
+                </div>
+              </div>
+              <div class="b-hud" data-builder-hud hidden>REC ● 00:00:08</div>
+              <div class="b-wave-overlay" data-builder-wave hidden>
+                <div class="b-wave-ring"></div>
+                <div class="b-wave-bars">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+              <div class="b-voice-bubble" data-builder-voice-preview hidden>
+                <span class="b-voice-play">▶</span>
+                <span class="b-voice-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="b-voice-dur">0:14</span>
+              </div>
+              <div class="b-sub-pill" data-builder-sub hidden>Субтитры <span class="karaoke-pop">точно</span> в такт</div>
+            </div>
+          </div>
+
+          <div class="builder-active-chips" data-builder-chips></div>
+
+          <label class="builder-prompt-label" for="builder-prompt-output">Готовый промпт:</label>
+          <textarea id="builder-prompt-output" class="builder-prompt-textarea" rows="3" readonly data-builder-prompt></textarea>
+
+          <div class="builder-actions">
+            <button type="button" class="btn btn-brand builder-btn-apply" data-builder-apply>🚀 Применить в боте</button>
+            <button type="button" class="btn btn-primary builder-btn-copy" data-builder-copy-close>📋 Скопировать и закрыть</button>
+          </div>
+          <div class="builder-actions-foot">
+            <span>После нажатия «Применить» бот сразу загрузит выбранные эффекты</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/builder.js" defer></script>
+</body>
+</html>

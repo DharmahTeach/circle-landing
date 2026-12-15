@@ -571,10 +571,46 @@
   var promptEl = root.querySelector("[data-builder-prompt]");
   var copyBtn = root.querySelector("[data-builder-copy]");
   var openBtn = root.querySelector("[data-builder-open]");
+  var applyBtn = root.querySelector("[data-builder-apply]");
+  var copyCloseBtn = root.querySelector("[data-builder-copy-close]");
   var resetBtn = root.querySelector("[data-builder-reset]");
   var mobileBar = root.querySelector("[data-builder-mobile-bar]");
   var mobileCopyBtn = root.querySelector("[data-builder-mobile-copy]");
   var mobileOpenBtn = root.querySelector("[data-builder-mobile-open]");
+
+  var isWebApp = root.getAttribute("data-webapp") === "1";
+  var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  var launchSrc = "";
+  try {
+    launchSrc = new URLSearchParams(window.location.search).get("src") || "web";
+  } catch (e) {
+    launchSrc = "web";
+  }
+
+  function haptic(kind, val) {
+    if (!tg || !tg.HapticFeedback) return;
+    try {
+      if (kind === "impact" && typeof tg.HapticFeedback.impactOccurred === "function") {
+        tg.HapticFeedback.impactOccurred(val || "light");
+      } else if (kind === "notify" && typeof tg.HapticFeedback.notificationOccurred === "function") {
+        tg.HapticFeedback.notificationOccurred(val || "success");
+      }
+    } catch (e) {}
+  }
+
+  function syncWebAppTheme() {
+    if (!isWebApp || !tg) return;
+    var isDark = tg.colorScheme === "dark";
+    document.body.classList.toggle("webapp-dark", isDark);
+    try {
+      if (typeof tg.setHeaderColor === "function") {
+        tg.setHeaderColor(isDark ? "#110f24" : "#faf9fc");
+      }
+      if (typeof tg.setBackgroundColor === "function") {
+        tg.setBackgroundColor(isDark ? "#0d0b1a" : "#faf9fc");
+      }
+    } catch (e) {}
+  }
 
   var state = defaultState();
   var activeTab = "visual";
@@ -601,6 +637,7 @@
     }
     var res = sanitizeState(next);
     state = res.state;
+    haptic("impact", "light");
     if (res.cleared.length) {
       showToast("Автоматически отключены несовместимые: " + res.cleared.join(", "));
     }
@@ -641,6 +678,7 @@
 
     card.addEventListener("click", function () {
       if (reason) {
+        haptic("notify", "warning");
         showToast(reason);
         return;
       }
@@ -1134,6 +1172,18 @@
     var botUrl = "https://t.me/" + BOT_USERNAME + "?start=" + code;
     if (openBtn) openBtn.href = botUrl;
     if (mobileOpenBtn) mobileOpenBtn.href = botUrl;
+
+    if (isWebApp && tg && tg.MainButton) {
+      try {
+        tg.MainButton.setParams({
+          text: pro ? "🚀 Применить в боте (PRO)" : "🚀 Применить в боте",
+          color: "#7c5cff",
+          text_color: "#ffffff",
+          is_active: true,
+          is_visible: true,
+        });
+      } catch (e) {}
+    }
   }
 
   function renderAll() {
@@ -1144,37 +1194,83 @@
     renderPreviewAndOutput();
   }
 
-  function copyPrompt() {
-    var text = buildPrompt(state);
-    function done() {
-      showToast("✅ Промпт скопирован — вставь его в чат с @CircleProRobot!");
-      if (copyBtn) {
-        var orig = copyBtn.getAttribute("data-orig-label") || copyBtn.textContent;
-        copyBtn.setAttribute("data-orig-label", orig);
-        copyBtn.textContent = "✅ Скопировано!";
-        setTimeout(function () { copyBtn.textContent = orig; }, 1800);
-      }
-      if (typeof window.ym === "function") {
-        try { window.ym(115063244, "reachGoal", "copy_builder_prompt"); } catch (e) {}
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(fallbackCopy);
-    } else {
-      fallbackCopy();
-    }
+  function writeClipboard(text, onDone) {
     function fallbackCopy() {
       if (promptEl) {
         promptEl.select();
         promptEl.setSelectionRange(0, 99999);
         try { document.execCommand("copy"); } catch (e) {}
       }
-      done();
+      onDone();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
     }
   }
 
-  if (copyBtn) copyBtn.addEventListener("click", copyPrompt);
-  if (mobileCopyBtn) mobileCopyBtn.addEventListener("click", copyPrompt);
+  function copyPrompt(closeAfter) {
+    var text = buildPrompt(state);
+    writeClipboard(text, function () {
+      haptic("notify", "success");
+      showToast("✅ Промпт скопирован — вставь его в чат с @CircleProRobot!");
+      var targetBtn = closeAfter ? copyCloseBtn : copyBtn;
+      if (targetBtn) {
+        var orig = targetBtn.getAttribute("data-orig-label") || targetBtn.textContent;
+        targetBtn.setAttribute("data-orig-label", orig);
+        targetBtn.textContent = "✅ Скопировано!";
+        setTimeout(function () { targetBtn.textContent = orig; }, 1800);
+      }
+      if (typeof window.ym === "function") {
+        try { window.ym(115063244, "reachGoal", "copy_builder_prompt"); } catch (e) {}
+      }
+      if (closeAfter && isWebApp && tg && typeof tg.close === "function") {
+        setTimeout(function () { tg.close(); }, 320);
+      }
+    });
+  }
+
+  function applyToBot() {
+    var code = encodeRecipe(state);
+    var promptText = buildPrompt(state);
+    var botUrl = "https://t.me/" + BOT_USERNAME + "?start=" + code;
+    haptic("notify", "success");
+    if (isWebApp && tg) {
+      if (launchSrc === "kb" && typeof tg.sendData === "function") {
+        tg.sendData(JSON.stringify({ code: code, prompt: promptText }));
+        return;
+      }
+      if (typeof tg.openTelegramLink === "function") {
+        tg.openTelegramLink(botUrl);
+        setTimeout(function () {
+          if (typeof tg.close === "function") tg.close();
+        }, 120);
+        return;
+      }
+    }
+    window.location.href = botUrl;
+  }
+
+  if (copyBtn) copyBtn.addEventListener("click", function () { copyPrompt(false); });
+  if (mobileCopyBtn) mobileCopyBtn.addEventListener("click", function () { copyPrompt(false); });
+  if (copyCloseBtn) copyCloseBtn.addEventListener("click", function () { copyPrompt(true); });
+  if (applyBtn) applyBtn.addEventListener("click", applyToBot);
+
+  if (isWebApp && tg) {
+    try {
+      tg.ready();
+      tg.expand();
+      syncWebAppTheme();
+      if (typeof tg.onEvent === "function") {
+        tg.onEvent("themeChanged", syncWebAppTheme);
+      }
+      if (tg.MainButton && typeof tg.MainButton.onClick === "function") {
+        tg.MainButton.onClick(applyToBot);
+        tg.MainButton.show();
+      }
+    } catch (e) {}
+  }
 
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
