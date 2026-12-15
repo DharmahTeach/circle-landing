@@ -28,25 +28,25 @@
     "recipe:anon:t": "Anonymous Inside", "recipe:anon:d": "Pixelated face + disguised voice",
     "recipe:blogger:t": "Top Creator", "recipe:blogger:d": "Face Track + Podcast + cut pauses + captions",
     "recipe:y2k_fit:t": "2000s Y2K Vibe", "recipe:y2k_fit:d": "Y2K camcorder + fit without crop",
-    "recipe:night_edit:t": "Night Edit", "recipe:night_edit:d": "Slowed + Reverb + Cold 3D LUT",
+    "recipe:night_edit:t": "Night Edit", "recipe:night_edit:d": "Slowed + Reverb + moody cold grade",
     "recipe:circle_pod:t": "Circle Spectrum", "recipe:circle_pod:d": "Gold spectrum ring + karaoke captions",
     "recipe:cinema_portrait:t": "Cinema Portrait", "recipe:cinema_portrait:d": "Bokeh BG + Teal & Orange + clean voice",
 
-    "fmt:circle:t": "Circle", "fmt:circle:d": "Native Telegram 640×640 up to 60s",
+    "fmt:circle:t": "Circle", "fmt:circle:d": "Telegram video circle up to 60s",
     "fmt:video:t": "Video", "fmt:video:d": "Up to 180s in custom aspect ratio",
-    "fmt:voice:t": "Voice", "fmt:voice:d": "Crisp OGG voice note from audio or video",
+    "fmt:voice:t": "Voice", "fmt:voice:d": "Clean voice note from audio or video",
 
     "aspect:": "Original", "aspect:1:1": "1:1 Square", "aspect:4:5": "4:5 Post",
 
     "tab:visual": "Style & Color", "tab:frame": "Frame & Privacy", "tab:voice": "Voice & Audio", "tab:motion": "Motion", "tab:subs_wave": "Captions & Wave",
 
-    "vis:y2k:t": "2000s Y2K", "vis:y2k:d": "Soft bloom glow, warm film & REC timestamp",
-    "vis:glitch:t": "TikTok Glitch", "vis:glitch:d": "Chromatic flashes & RGB digital shift",
+    "vis:y2k:t": "2000s Y2K", "vis:y2k:d": "Soft glow, warm film & REC timestamp",
+    "vis:glitch:t": "TikTok Glitch", "vis:glitch:d": "Neon flashes & digital glitch shift",
     "vis:vhs:t": "VHS 90s", "vis:vhs:d": "Film grain, channel shift, vignette & PLAY ▶",
-    "vis:kodak:t": "Kodak 35mm", "vis:kodak:d": "Warm 35mm film 3D LUT with subtle grain",
+    "vis:kodak:t": "Kodak 35mm", "vis:kodak:d": "Warm 35mm film look with subtle grain",
     "vis:teal_orange:t": "Teal & Orange", "vis:teal_orange:d": "Hollywood grade: cool shadows, amber highlights",
-    "vis:cyberpunk:t": "Cyberpunk", "vis:cyberpunk:d": "Neon magenta & cyan high-contrast 3D LUT",
-    "vis:cold_edit:t": "Cold Edit", "vis:cold_edit:d": "Moody desaturated slate-blue 3D LUT",
+    "vis:cyberpunk:t": "Cyberpunk", "vis:cyberpunk:d": "Neon magenta & cyan high-contrast grade",
+    "vis:cold_edit:t": "Cold Edit", "vis:cold_edit:d": "Moody desaturated slate-blue style",
     "vis:warm_sunset:t": "Warm Sunset", "vis:warm_sunset:d": "Golden-hour amber glow",
     "vis:cinema:t": "Cinema", "vis:cinema:d": "Deep contrast & rich colors",
     "vis:neon:t": "Neon", "vis:neon:d": "Vibrant saturation & crisp sharpness",
@@ -57,8 +57,8 @@
     "vis:sketch:t": "Pencil Sketch", "vis:sketch:d": "Hand-drawn monochrome pencil look",
     "vis:pixel:t": "8-bit Pixel Art", "vis:pixel:d": "Retro 8-bit quantized pixel graphics",
 
-    "frame:crop:t": "Center Auto-Crop", "frame:crop:d": "Classic 1:1 center framing",
-    "frame:face_track:t": "Face Track (AI)", "frame:face_track:d": "Smoothly tracks speaker's face in wide 16:9 clips",
+    "frame:crop:t": "Auto-Center", "frame:crop:d": "Classic centered circle crop",
+    "frame:face_track:t": "Face Track (AI)", "frame:face_track:d": "Smoothly keeps your face centered in motion",
     "frame:blur_bg:t": "Fit (Blur BG)", "frame:blur_bg:d": "Fits the whole frame over a blurred backdrop",
 
     "bg:bokeh:t": "Portrait Bokeh", "bg:bokeh:d": "Softly blurs the background behind you",
@@ -118,13 +118,13 @@
       actions_foot: "После нажатия «Применить» бот сразу загрузит выбранные эффекты",
       visual_hint: "Выберите один цветовой вайб или стилизацию кадра (повторный клик снимает эффект):",
       g_framing: "Кадрирование видео (1 из 3)",
-      g_bg: "Фон портрета — AI-сегментация (можно сочетать с цветофильтрами)",
+      g_bg: "Фон за спиной (можно сочетать со стилями)",
       g_privacy: "Приватность и стабилизация",
       g_clean: "Студийная чистка и динамика речи",
       g_voice: "Тембр и аудио-эффекты (1 из 14)",
       g_speed: "Скорость воспроизведения",
       g_motion: "Эффекты времени и петли",
-      g_subs: "Субтитры по речи (Whisper Large v3)",
+      g_subs: "Субтитры по речи",
       g_wave: "Визуализатор звука (для голосовых и аудио)",
       sub_style_lbl: "Стиль субтитров:",
       sub_lang_lbl: "Язык субтитров:",
@@ -167,13 +167,13 @@
       actions_foot: "Tap Apply and the bot will instantly load your selected effects",
       visual_hint: "Pick one color vibe or stylization (tap again to remove):",
       g_framing: "Video Framing (1 of 3)",
-      g_bg: "Portrait Background — AI Segmentation (stacks with color FX)",
+      g_bg: "Background FX (stacks with color styles)",
       g_privacy: "Privacy & Stabilization",
       g_clean: "Studio Cleanup & Pacing",
       g_voice: "Voice & Audio FX (1 of 14)",
       g_speed: "Playback Speed",
       g_motion: "Time & Loop FX",
-      g_subs: "Speech Captions (Whisper Large v3)",
+      g_subs: "Auto Speech Captions",
       g_wave: "Audio Visualizer (for voice & audio)",
       sub_style_lbl: "Caption style:",
       sub_lang_lbl: "Caption language:",
@@ -295,7 +295,7 @@
       id: "night_edit",
       icon: "🌙",
       title: "Ночной эдит",
-      desc: "Slowed + Reverb + холодный 3D LUT",
+      desc: "Slowed + Reverb + холодный стиль",
       patch: { slowed_reverb: true, visual_fx: "cold_edit" },
     },
     {
@@ -315,9 +315,9 @@
   ];
 
   var FORMATS = [
-    { id: "circle", icon: "⭕", title: "Кружочек", desc: "Нативный Telegram 640×640 до 60 сек", pro: false },
+    { id: "circle", icon: "⭕", title: "Кружочек", desc: "Обычный кружочек Telegram до 60 сек", pro: false },
     { id: "video", icon: "🎞", title: "Обычное видео", desc: "До 180 сек в нужном соотношении сторон", pro: false },
-    { id: "voice", icon: "🎙", title: "Голосовое", desc: "Чистое OGG-сообщение из аудио или видео", pro: false },
+    { id: "voice", icon: "🎙", title: "Голосовое", desc: "Чистое голосовое из аудио или видео", pro: false },
   ];
 
   var ASPECTS = [
@@ -329,13 +329,13 @@
   ];
 
   var VISUAL_FX = [
-    { id: "y2k", icon: "📼", title: "Y2K 2000-е", desc: "Мягкое свечение bloom, тёплая плёнка и штамп REC", pro: true },
-    { id: "glitch", icon: "👾", title: "TikTok Глитч", desc: "Хроматические вспышки и цифровой сдвиг RGB", pro: true },
+    { id: "y2k", icon: "📼", title: "Y2K 2000-е", desc: "Мягкое свечение, тёплая плёнка и штамп REC", pro: true },
+    { id: "glitch", icon: "👾", title: "TikTok Глитч", desc: "Яркие вспышки и цифровой глитч-сдвиг", pro: true },
     { id: "vhs", icon: "🎞", title: "VHS 90-е", desc: "Зерно, сдвиг каналов, виньетка и значок PLAY ▶", pro: true },
-    { id: "kodak", icon: "📷", title: "Kodak 35mm", desc: "3D LUT тёплой киноплёнки с лёгким зерном", pro: true },
+    { id: "kodak", icon: "📷", title: "Kodak 35mm", desc: "Тёплая киноплёнка с лёгким зерном", pro: true },
     { id: "teal_orange", icon: "🎬", title: "Teal & Orange", desc: "Голливудский кино-цветокор: бирюза в тенях, янтарь в светах", pro: true },
-    { id: "cyberpunk", icon: "🌆", title: "Киберпанк", desc: "Неоновый 3D LUT с пурпурно-голубым контрастом", pro: true },
-    { id: "cold_edit", icon: "🧊", title: "Холодный эдит", desc: "Атмосферный приглушённый сине-серый 3D LUT", pro: true },
+    { id: "cyberpunk", icon: "🌆", title: "Киберпанк", desc: "Яркий неоновый пурпурно-голубой контраст", pro: true },
+    { id: "cold_edit", icon: "🧊", title: "Холодный эдит", desc: "Атмосферный приглушённый сине-серый стиль", pro: true },
     { id: "warm_sunset", icon: "🌅", title: "Закат", desc: "Золотой час с тёплым янтарным сиянием", pro: true },
     { id: "cinema", icon: "🎥", title: "Кино", desc: "Глубокий контраст и насыщенные тона", pro: true },
     { id: "neon", icon: "⚡", title: "Неон", desc: "Сочная насыщенность и резкость деталей", pro: true },
@@ -348,8 +348,8 @@
   ];
 
   var FRAMING_FX = [
-    { id: "crop", icon: "📐", title: "Авто-кроп центра", desc: "Классическая квадратная обрезка по центру кадра", pro: false },
-    { id: "face_track", icon: "🎯", title: "Face Track (ИИ)", desc: "Камера сама плавно следит за лицом спикера в 16:9", pro: true },
+    { id: "crop", icon: "📐", title: "Авто-центр", desc: "Классический кружочек по центру кадра", pro: false },
+    { id: "face_track", icon: "🎯", title: "Face Track (ИИ)", desc: "Камера сама плавно держит ваше лицо в центре", pro: true },
     { id: "blur_bg", icon: "🖼", title: "Без обрезки (Blur)", desc: "Вмещает весь кадр целиком поверх размытого фона", pro: false },
   ];
 
@@ -688,7 +688,7 @@
     y2k: "apply 2000s Y2K camcorder look with REC timestamp",
     glitch: "add TikTok chromatic glitch flashes",
     vhs: "apply retro 90s VHS tape look",
-    kodak: "apply Kodak 35mm film 3D LUT",
+    kodak: "apply Kodak 35mm film look",
     teal_orange: "apply cinema Teal & Orange color grade",
     cyberpunk: "apply Cyberpunk neon color grade",
     cold_edit: "apply moody cold slate color grade",
