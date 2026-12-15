@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="/css/styles.css?v=20261215d">
+  <link rel="stylesheet" href="/css/styles.css?v=20261215e">
 </head>
 <body class="webapp-mode">
   <main id="builder" class="webapp-main" data-webapp="1" aria-label="Конструктор эффектов CirclePro">
@@ -18,23 +18,27 @@
         <img src="/assets/logo.png" alt="CirclePro" width="32" height="32">
         <div>
           <strong>Circle<span class="brand-pro">Pro</span></strong>
-          <span>Конструктор эффектов</span>
+          <span data-i18n="header_sub">Конструктор эффектов</span>
         </div>
       </div>
-      <button type="button" class="webapp-reset-pill" data-builder-reset>↺ Сбросить</button>
+      <button type="button" class="webapp-reset-pill" data-builder-reset data-i18n="reset_btn">↺ Сбросить</button>
     </header>
 
     <div class="webapp-container">
       <div class="builder-recipes-wrap">
-        <span class="builder-recipes-label">Готовые рецепты в 1 тап:</span>
-        <div class="builder-recipes" data-builder-recipes></div>
+        <span class="builder-recipes-label" data-i18n="recipes_label">Готовые рецепты в 1 тап:</span>
+        <div class="recipes-scroller">
+          <button type="button" class="recipes-nav recipes-nav-prev is-hidden" aria-label="Scroll left" data-recipes-prev>‹</button>
+          <div class="builder-recipes" data-builder-recipes></div>
+          <button type="button" class="recipes-nav recipes-nav-next is-hidden" aria-label="Scroll right" data-recipes-next>›</button>
+        </div>
       </div>
 
       <div class="builder-shell">
         <div class="builder-controls">
           <div class="builder-formats" data-builder-formats></div>
           <div class="builder-aspect-wrap" data-builder-aspect-wrap hidden>
-            <span class="panel-sub-label">Соотношение сторон видео:</span>
+            <span class="panel-sub-label" data-i18n="aspect_label">Соотношение сторон видео:</span>
             <div class="chip-btn-row" data-builder-aspects></div>
           </div>
 
@@ -78,21 +82,21 @@
 
           <div class="builder-active-chips" data-builder-chips></div>
 
-          <label class="builder-prompt-label" for="builder-prompt-output">Готовый промпт:</label>
+          <label class="builder-prompt-label" for="builder-prompt-output" data-i18n="prompt_label">Готовый промпт:</label>
           <textarea id="builder-prompt-output" class="builder-prompt-textarea" rows="3" readonly data-builder-prompt></textarea>
 
           <div class="builder-actions">
-            <button type="button" class="btn btn-brand builder-btn-apply" data-builder-apply>🚀 Применить в боте</button>
-            <button type="button" class="btn btn-primary builder-btn-copy" data-builder-copy-close>📋 Скопировать и закрыть</button>
+            <button type="button" class="btn btn-brand builder-btn-apply" data-builder-apply data-i18n="apply_btn">🚀 Применить в боте</button>
+            <button type="button" class="btn btn-primary builder-btn-copy" data-builder-copy-close data-i18n="copy_close_btn">📋 Скопировать и закрыть</button>
           </div>
           <div class="builder-actions-foot">
-            <span>После нажатия «Применить» бот сразу загрузит выбранные эффекты</span>
+            <span data-i18n="actions_foot">После нажатия «Применить» бот сразу загрузит выбранные эффекты</span>
           </div>
         </aside>
       </div>
     </div>
   </main>
 
-  <script src="/js/builder.js?v=20261215d" defer></script>
+  <script src="/js/builder.js?v=20261215e" defer></script>
 </body>
 </html>

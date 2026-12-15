@@ -50,7 +50,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/css/styles.css?v=20261215d">
+  <link rel="stylesheet" href="/css/styles.css?v=20261215e">
 
   <!-- Google Tag Manager (GTM-TZ4NLBT5) + Google Consent Mode v2 -->
   <script>
@@ -466,7 +466,11 @@
 
         <div class="builder-recipes-wrap">
           <span class="builder-recipes-label">Готовые рецепты в 1 клик:</span>
-          <div class="builder-recipes" data-builder-recipes></div>
+          <div class="recipes-scroller">
+            <button type="button" class="recipes-nav recipes-nav-prev is-hidden" aria-label="Scroll left" data-recipes-prev>‹</button>
+            <div class="builder-recipes" data-builder-recipes></div>
+            <button type="button" class="recipes-nav recipes-nav-next is-hidden" aria-label="Scroll right" data-recipes-next>›</button>
+          </div>
         </div>
 
         <div class="builder-shell">
@@ -949,7 +953,7 @@
   </footer>
 
   <script src="/js/main.js" defer></script>
-  <script src="/js/builder.js?v=20261215d" defer></script>
+  <script src="/js/builder.js?v=20261215e" defer></script>
   <script src="/js/consent.js" defer></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115063244" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 </body>

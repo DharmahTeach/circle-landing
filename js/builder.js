@@ -4,6 +4,219 @@
 
   var BOT_USERNAME = "CircleProRobot";
 
+  function detectLang() {
+    try {
+      var qLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+      if (qLang === "en" || qLang === "ru") return qLang;
+    } catch (e) {}
+    var rootEl = document.getElementById("builder");
+    var isApp = rootEl && rootEl.getAttribute("data-webapp") === "1";
+    var tgApp = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (isApp && tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user && tgApp.initDataUnsafe.user.language_code) {
+      var lc = String(tgApp.initDataUnsafe.user.language_code).toLowerCase();
+      if (lc.indexOf("ru") === 0 || lc.indexOf("uk") === 0 || lc.indexOf("be") === 0 || lc.indexOf("kk") === 0) {
+        return "ru";
+      }
+      return "en";
+    }
+    return "ru";
+  }
+
+  var LANG = detectLang();
+
+  var EN_ITEMS = {
+    "recipe:anon:t": "Anonymous Inside", "recipe:anon:d": "Pixelated face + disguised voice",
+    "recipe:blogger:t": "Top Creator", "recipe:blogger:d": "Face Track + Podcast + cut pauses + captions",
+    "recipe:y2k_fit:t": "2000s Y2K Vibe", "recipe:y2k_fit:d": "Y2K camcorder + fit without crop",
+    "recipe:night_edit:t": "Night Edit", "recipe:night_edit:d": "Slowed + Reverb + Cold 3D LUT",
+    "recipe:circle_pod:t": "Circle Spectrum", "recipe:circle_pod:d": "Gold spectrum ring + karaoke captions",
+    "recipe:cinema_portrait:t": "Cinema Portrait", "recipe:cinema_portrait:d": "Bokeh BG + Teal & Orange + clean voice",
+
+    "fmt:circle:t": "Circle", "fmt:circle:d": "Native Telegram 640×640 up to 60s",
+    "fmt:video:t": "Video", "fmt:video:d": "Up to 180s in custom aspect ratio",
+    "fmt:voice:t": "Voice", "fmt:voice:d": "Crisp OGG voice note from audio or video",
+
+    "aspect:": "Original", "aspect:1:1": "1:1 Square", "aspect:4:5": "4:5 Post",
+
+    "tab:visual": "Style & Color", "tab:frame": "Frame & Privacy", "tab:voice": "Voice & Audio", "tab:motion": "Motion", "tab:subs_wave": "Captions & Wave",
+
+    "vis:y2k:t": "2000s Y2K", "vis:y2k:d": "Soft bloom glow, warm film & REC timestamp",
+    "vis:glitch:t": "TikTok Glitch", "vis:glitch:d": "Chromatic flashes & RGB digital shift",
+    "vis:vhs:t": "VHS 90s", "vis:vhs:d": "Film grain, channel shift, vignette & PLAY ▶",
+    "vis:kodak:t": "Kodak 35mm", "vis:kodak:d": "Warm 35mm film 3D LUT with subtle grain",
+    "vis:teal_orange:t": "Teal & Orange", "vis:teal_orange:d": "Hollywood grade: cool shadows, amber highlights",
+    "vis:cyberpunk:t": "Cyberpunk", "vis:cyberpunk:d": "Neon magenta & cyan high-contrast 3D LUT",
+    "vis:cold_edit:t": "Cold Edit", "vis:cold_edit:d": "Moody desaturated slate-blue 3D LUT",
+    "vis:warm_sunset:t": "Warm Sunset", "vis:warm_sunset:d": "Golden-hour amber glow",
+    "vis:cinema:t": "Cinema", "vis:cinema:d": "Deep contrast & rich colors",
+    "vis:neon:t": "Neon", "vis:neon:d": "Vibrant saturation & crisp sharpness",
+    "vis:noir:t": "B&W Noir", "vis:noir:d": "Classic high-contrast black & white",
+    "vis:fisheye:t": "0.5x Fisheye", "vis:fisheye:d": "Ultra-wide peephole lens distortion",
+    "vis:dramatic_zoom:t": "Dramatic Zoom", "vis:dramatic_zoom:d": "Smooth cinematic push-in toward center",
+    "vis:comic:t": "Comic Book", "vis:comic:d": "Cartoon color flatting & ink outlines",
+    "vis:sketch:t": "Pencil Sketch", "vis:sketch:d": "Hand-drawn monochrome pencil look",
+    "vis:pixel:t": "8-bit Pixel Art", "vis:pixel:d": "Retro 8-bit quantized pixel graphics",
+
+    "frame:crop:t": "Center Auto-Crop", "frame:crop:d": "Classic 1:1 center framing",
+    "frame:face_track:t": "Face Track (AI)", "frame:face_track:d": "Smoothly tracks speaker's face in wide 16:9 clips",
+    "frame:blur_bg:t": "Fit (Blur BG)", "frame:blur_bg:d": "Fits the whole frame over a blurred backdrop",
+
+    "bg:bokeh:t": "Portrait Bokeh", "bg:bokeh:d": "Softly blurs the background behind you",
+    "bg:color_pop:t": "Color Pop", "bg:color_pop:d": "B&W background while keeping you in color",
+    "bg:studio:t": "Studio Backdrop", "bg:studio:d": "Replaces background with dark neon gradient",
+
+    "fblur:blur:t": "Face Blur", "fblur:blur:d": "Softly blurs all moving faces",
+    "fblur:pixel:t": "Face Pixelation", "fblur:pixel:d": "Mosaic pixelation on moving faces",
+
+    "vox:podcast:t": "Podcast Studio", "vox:podcast:d": "Warm broadcast timbre, denoise & compression",
+    "vox:autotune:t": "AutoTune", "vox:autotune:d": "Smooth trap/pop pitch quantization",
+    "vox:8d:t": "8D Audio", "vox:8d:d": "Spatial rotation around your head in headphones",
+    "vox:anon:t": "Anonymous", "vox:anon:d": "Natural deep voice disguise for privacy",
+    "vox:alisa:t": "Alisa (Female)", "vox:alisa:d": "Realistic female voice keeping natural intonation",
+    "vox:dmitry:t": "Dmitry (Male)", "vox:dmitry:d": "Confident realistic male voice",
+    "vox:child:t": "Child", "vox:child:d": "Light & natural child timbre",
+    "vox:demon:t": "Demon", "vox:demon:d": "Deep ominous bass with echo",
+    "vox:chipmunk:t": "Chipmunk", "vox:chipmunk:d": "High-pitched meme voice",
+    "vox:robot:t": "Robot", "vox:robot:d": "Metallic synthetic vocoder",
+    "vox:radio:t": "Radio", "vox:radio:d": "Walkie-talkie / phone bandpass effect",
+    "vox:megaphone:t": "Megaphone", "vox:megaphone:d": "Loud street bullhorn with punch",
+    "vox:underwater:t": "Underwater", "vox:underwater:d": "Deep muffled submerged sound",
+    "vox:cave:t": "Cave / Stadium", "vox:cave:d": "Lush long cavern echo",
+
+    "speed:1.0": "1.0x (normal)",
+    "sub_lang:": "Original language", "sub_lang:ru": "Russian (translate)", "sub_lang:en": "English (translate)",
+    "sub_lang:es": "Spanish (translate)", "sub_lang:de": "German (translate)", "sub_lang:fr": "French (translate)",
+    "sub_lang:tr": "Turkish (translate)", "sub_lang:uk": "Ukrainian (translate)",
+
+    "wf_style:wave:t": "Live Wave", "wf_style:wave:d": "Classic glowing audio waveform line",
+    "wf_style:circle:t": "Circle Spectrum", "wf_style:circle:d": "Pulsing radial bars around the circle",
+    "wf_style:bars:t": "Equalizer Bars", "wf_style:bars:d": "Rhythmic frequency spectrum bars",
+    "wf_theme:neon": "Neon", "wf_theme:fire": "Fire", "wf_theme:gold": "Gold", "wf_theme:minimal": "Minimal",
+
+    "extra:stabilize:t": "Stabilization", "extra:stabilize:d": "Smooths out handheld camera shake (2-pass)",
+    "extra:voice_clean:t": "Clean Audio", "extra:voice_clean:d": "Removes street noise, wind & levels loudness",
+    "extra:silence_cut:t": "Cut Pauses", "extra:silence_cut:d": "Automatically trims long silent gaps",
+    "extra:slowed_reverb:t": "Slowed + Reverb", "extra:slowed_reverb:d": "0.83x pitch-down slow motion + lush reverb",
+    "extra:boomerang:t": "Boomerang (up to 15s)", "extra:boomerang:d": "Forward-backward loop (muted by default)",
+    "extra:boomerang_audio:t": "Boomerang Audio", "extra:boomerang_audio:d": "Keeps audio forward + reversed in sync",
+    "extra:reverse:t": "Reverse", "extra:reverse:d": "Plays video & audio backwards",
+    "extra:subtitles:t": "Karaoke Captions", "extra:subtitles:d": "CapCut-style active-word highlighted captions",
+    "extra:waveform:t": "Audio Visualizer", "extra:waveform:d": "Replaces video with animated studio audio art",
+    "sub_style:karaoke": "✨ Karaoke (word pop)", "sub_style:classic": "📝 Classic (white text)",
+  };
+
+  var UI_TEXT = {
+    ru: {
+      page_title: "CirclePro — Конструктор эффектов",
+      header_sub: "Конструктор эффектов",
+      reset_btn: "↺ Сбросить",
+      recipes_label: "Готовые рецепты в 1 тап:",
+      aspect_label: "Соотношение сторон видео:",
+      prompt_label: "Готовый промпт:",
+      apply_btn: "🚀 Применить в боте",
+      copy_close_btn: "📋 Скопировать и закрыть",
+      actions_foot: "После нажатия «Применить» бот сразу загрузит выбранные эффекты",
+      visual_hint: "Выберите один цветовой вайб или стилизацию кадра (повторный клик снимает эффект):",
+      g_framing: "Кадрирование видео (1 из 3)",
+      g_bg: "Фон портрета — AI-сегментация (можно сочетать с цветофильтрами)",
+      g_privacy: "Приватность и стабилизация",
+      g_clean: "Студийная чистка и динамика речи",
+      g_voice: "Тембр и аудио-эффекты (1 из 14)",
+      g_speed: "Скорость воспроизведения",
+      g_motion: "Эффекты времени и петли",
+      g_subs: "Субтитры по речи (Whisper Large v3)",
+      g_wave: "Визуализатор звука (для голосовых и аудио)",
+      sub_style_lbl: "Стиль субтитров:",
+      sub_lang_lbl: "Язык субтитров:",
+      wf_style_lbl: "Форма визуализатора:",
+      wf_theme_lbl: "Цветовая тема:",
+      selected_head: "Выбрано (нажмите ×):",
+      clear_all: "Очистить всё",
+      remove_aria: "Отключить ",
+      remove_title: "Нажмите, чтобы отключить",
+      tier_pro: "💎 PRO-рецепт",
+      tier_free: "✨ Бесплатно (в дневном лимите)",
+      spd_ai: "AI-обработка (~6–15 сек)",
+      spd_studio: "Студийный рендер (~4–9 сек)",
+      spd_fast: "Молниеносно (~2–4 сек)",
+      main_btn: "🚀 Применить в боте",
+      main_btn_pro: "🚀 Применить в боте (PRO)",
+      toast_cleared: "Автоматически отключены несовместимые: ",
+      toast_copied: "✅ Промпт скопирован — вставь его в чат с @CircleProRobot!",
+      toast_reset: "Настройки сброшены до базового кружочка",
+      copied_btn: "✅ Скопировано!",
+      sub_preview_classic: "<span>Субтитры точно в такт речи</span>",
+      sub_preview_karaoke: "Субтитры <span class=\"karaoke-pop\">точно</span> в такт",
+      chip_stabilize: "📐 Стабилизация",
+      chip_clean: "✨ Без шума",
+      chip_cut: "✂️ Без пауз",
+      chip_boom: "🔁 Бумеранг",
+      chip_boom_aud: "🔊 Звук бумеранга",
+      chip_rev: "⏪ Реверс",
+      chip_subs: "💬 Сабы",
+    },
+    en: {
+      page_title: "CirclePro — Effects Builder",
+      header_sub: "Effects Builder",
+      reset_btn: "↺ Reset",
+      recipes_label: "1-tap ready recipes:",
+      aspect_label: "Video aspect ratio:",
+      prompt_label: "Generated prompt:",
+      apply_btn: "🚀 Apply in Bot",
+      copy_close_btn: "📋 Copy & Close",
+      actions_foot: "Tap Apply and the bot will instantly load your selected effects",
+      visual_hint: "Pick one color vibe or stylization (tap again to remove):",
+      g_framing: "Video Framing (1 of 3)",
+      g_bg: "Portrait Background — AI Segmentation (stacks with color FX)",
+      g_privacy: "Privacy & Stabilization",
+      g_clean: "Studio Cleanup & Pacing",
+      g_voice: "Voice & Audio FX (1 of 14)",
+      g_speed: "Playback Speed",
+      g_motion: "Time & Loop FX",
+      g_subs: "Speech Captions (Whisper Large v3)",
+      g_wave: "Audio Visualizer (for voice & audio)",
+      sub_style_lbl: "Caption style:",
+      sub_lang_lbl: "Caption language:",
+      wf_style_lbl: "Visualizer style:",
+      wf_theme_lbl: "Color theme:",
+      selected_head: "Selected (tap ×):",
+      clear_all: "Clear all",
+      remove_aria: "Remove ",
+      remove_title: "Tap to remove",
+      tier_pro: "💎 PRO Recipe",
+      tier_free: "✨ Free (within daily limit)",
+      spd_ai: "AI Processing (~6–15s)",
+      spd_studio: "Studio Render (~4–9s)",
+      spd_fast: "Lightning Fast (~2–4s)",
+      main_btn: "🚀 Apply in Bot",
+      main_btn_pro: "🚀 Apply in Bot (PRO)",
+      toast_cleared: "Auto-disabled incompatible: ",
+      toast_copied: "✅ Prompt copied — paste it into @CircleProRobot!",
+      toast_reset: "Reset to basic circle",
+      copied_btn: "✅ Copied!",
+      sub_preview_classic: "<span>Captions synced to speech</span>",
+      sub_preview_karaoke: "Captions <span class=\"karaoke-pop\">synced</span> live",
+      chip_stabilize: "📐 Stabilize",
+      chip_clean: "✨ Clean Audio",
+      chip_cut: "✂️ Cut Pauses",
+      chip_boom: "🔁 Boomerang",
+      chip_boom_aud: "🔊 Boomerang Audio",
+      chip_rev: "⏪ Reverse",
+      chip_subs: "💬 Captions",
+    },
+  };
+
+  function ui(key) {
+    return (UI_TEXT[LANG] && UI_TEXT[LANG][key]) || UI_TEXT.ru[key] || key;
+  }
+
+  function L(key, ruVal) {
+    if (LANG === "en" && Object.prototype.hasOwnProperty.call(EN_ITEMS, key)) {
+      return EN_ITEMS[key];
+    }
+    return ruVal;
+  }
+
   var FMT_ENC = { video: "v", voice: "a" };
   var AR_ENC = { "9:16": "916", "16:9": "169", "1:1": "11", "4:5": "45" };
   var VIS_ENC = {
@@ -241,41 +454,42 @@
   function sanitizeState(raw) {
     var s = cloneState(raw);
     var cleared = [];
+    var en = LANG === "en";
 
     if (s.output_format !== "video") {
       s.aspect_ratio = "";
     }
 
     if (s.output_format === "voice") {
-      if (s.visual_fx !== "none") { s.visual_fx = "none"; cleared.push("визуальный стиль"); }
-      if (s.framing !== "crop") { s.framing = "crop"; cleared.push("кадрирование"); }
-      if (s.bg_fx !== "none") { s.bg_fx = "none"; cleared.push("эффект фона"); }
-      if (s.face_blur !== "none") { s.face_blur = "none"; cleared.push("скрытие лица"); }
-      if (s.stabilize) { s.stabilize = false; cleared.push("стабилизация"); }
-      if (s.boomerang) { s.boomerang = false; s.boomerang_audio = false; cleared.push("бумеранг"); }
-      if (s.subtitles) { s.subtitles = false; s.subtitle_lang = ""; cleared.push("субтитры"); }
-      if (s.waveform) { s.waveform = false; cleared.push("аудиоволна"); }
+      if (s.visual_fx !== "none") { s.visual_fx = "none"; cleared.push(en ? "visual style" : "визуальный стиль"); }
+      if (s.framing !== "crop") { s.framing = "crop"; cleared.push(en ? "framing" : "кадрирование"); }
+      if (s.bg_fx !== "none") { s.bg_fx = "none"; cleared.push(en ? "background FX" : "эффект фона"); }
+      if (s.face_blur !== "none") { s.face_blur = "none"; cleared.push(en ? "face privacy" : "скрытие лица"); }
+      if (s.stabilize) { s.stabilize = false; cleared.push(en ? "stabilization" : "стабилизация"); }
+      if (s.boomerang) { s.boomerang = false; s.boomerang_audio = false; cleared.push(en ? "boomerang" : "бумеранг"); }
+      if (s.subtitles) { s.subtitles = false; s.subtitle_lang = ""; cleared.push(en ? "captions" : "субтитры"); }
+      if (s.waveform) { s.waveform = false; cleared.push(en ? "visualizer" : "аудиоволна"); }
     }
 
     if (s.waveform) {
-      if (s.visual_fx !== "none") { s.visual_fx = "none"; cleared.push("визуальный стиль"); }
-      if (s.framing !== "crop") { s.framing = "crop"; cleared.push("кадрирование"); }
-      if (s.bg_fx !== "none") { s.bg_fx = "none"; cleared.push("эффект фона"); }
-      if (s.face_blur !== "none") { s.face_blur = "none"; cleared.push("скрытие лица"); }
-      if (s.stabilize) { s.stabilize = false; cleared.push("стабилизация"); }
-      if (s.boomerang) { s.boomerang = false; s.boomerang_audio = false; cleared.push("бумеранг"); }
+      if (s.visual_fx !== "none") { s.visual_fx = "none"; cleared.push(en ? "visual style" : "визуальный стиль"); }
+      if (s.framing !== "crop") { s.framing = "crop"; cleared.push(en ? "framing" : "кадрирование"); }
+      if (s.bg_fx !== "none") { s.bg_fx = "none"; cleared.push(en ? "background FX" : "эффект фона"); }
+      if (s.face_blur !== "none") { s.face_blur = "none"; cleared.push(en ? "face privacy" : "скрытие лица"); }
+      if (s.stabilize) { s.stabilize = false; cleared.push(en ? "stabilization" : "стабилизация"); }
+      if (s.boomerang) { s.boomerang = false; s.boomerang_audio = false; cleared.push(en ? "boomerang" : "бумеранг"); }
     } else {
       s.waveform_style = s.waveform_style || "wave";
       s.waveform_theme = s.waveform_theme || "neon";
     }
 
     if (s.boomerang) {
-      if (s.reverse) { s.reverse = false; cleared.push("реверс"); }
-      if (s.subtitles) { s.subtitles = false; s.subtitle_lang = ""; cleared.push("субтитры"); }
+      if (s.reverse) { s.reverse = false; cleared.push(en ? "reverse" : "реверс"); }
+      if (s.subtitles) { s.subtitles = false; s.subtitle_lang = ""; cleared.push(en ? "captions" : "субтитры"); }
       if (!s.boomerang_audio) {
-        if (s.voice_fx !== "none") { s.voice_fx = "none"; cleared.push("эффект голоса"); }
-        if (s.voice_clean) { s.voice_clean = false; cleared.push("чистка шума"); }
-        if (s.silence_cut) { s.silence_cut = false; cleared.push("удаление пауз"); }
+        if (s.voice_fx !== "none") { s.voice_fx = "none"; cleared.push(en ? "voice FX" : "эффект голоса"); }
+        if (s.voice_clean) { s.voice_clean = false; cleared.push(en ? "clean audio" : "чистка шума"); }
+        if (s.silence_cut) { s.silence_cut = false; cleared.push(en ? "cut pauses" : "удаление пауз"); }
         if (s.slowed_reverb) { s.slowed_reverb = false; cleared.push("Slowed + Reverb"); }
       }
     } else {
@@ -284,7 +498,7 @@
 
     if (s.slowed_reverb && Math.abs(s.speed - 1.0) > 0.02) {
       s.speed = 1.0;
-      cleared.push("скорость");
+      cleared.push(en ? "speed" : "скорость");
     }
 
     if ((s.visual_fx === "noir" || s.visual_fx === "sketch") && s.bg_fx === "color_pop") {
@@ -293,7 +507,7 @@
     }
     if ((s.visual_fx === "sketch" || s.visual_fx === "pixel") && s.bg_fx === "bokeh") {
       s.bg_fx = "none";
-      cleared.push("портретное боке");
+      cleared.push(en ? "portrait bokeh" : "портретное боке");
     }
 
     if (s.voice_fx === "podcast" && s.voice_clean) {
@@ -308,47 +522,48 @@
   }
 
   function getDisabledReason(kind, value, state) {
+    var en = LANG === "en";
     var isVoice = state.output_format === "voice";
     if (isVoice && ["visual_fx", "framing", "bg_fx", "face_blur", "stabilize", "boomerang", "boomerang_audio", "subtitles", "waveform", "aspect_ratio"].indexOf(kind) !== -1) {
-      return "Недоступно для голосового сообщения";
+      return en ? "Not available for voice notes" : "Недоступно для голосового сообщения";
     }
 
     if (state.waveform && ["visual_fx", "framing", "bg_fx", "face_blur", "stabilize", "boomerang", "boomerang_audio"].indexOf(kind) !== -1) {
-      return "Аудиоволна заменяет видеоряд";
+      return en ? "Visualizer replaces video stream" : "Аудиоволна заменяет видеоряд";
     }
 
     if (kind === "reverse" && state.boomerang) {
-      return "Конфликтует с Бумерангом";
+      return en ? "Conflicts with Boomerang" : "Конфликтует с Бумерангом";
     }
     if (kind === "boomerang" && state.reverse) {
-      return "Конфликтует с Реверсом";
+      return en ? "Conflicts with Reverse" : "Конфликтует с Реверсом";
     }
     if (kind === "subtitles" && state.boomerang) {
-      return "На бумеранге субтитры не синхронизируются";
+      return en ? "Captions cannot sync on Boomerang" : "На бумеранге субтитры не синхронизируются";
     }
     if (state.boomerang && !state.boomerang_audio && ["voice_fx", "voice_clean", "silence_cut", "slowed_reverb"].indexOf(kind) !== -1) {
-      return "Включите «Бумеранг со звуком»";
+      return en ? "Enable «Boomerang Audio» first" : "Включите «Бумеранг со звуком»";
     }
     if (kind === "speed" && value !== 1.0 && state.slowed_reverb) {
-      return "Slowed + Reverb сам задаёт 0.83x";
+      return en ? "Slowed + Reverb forces 0.83x" : "Slowed + Reverb сам задаёт 0.83x";
     }
     if (kind === "slowed_reverb" && Math.abs(state.speed - 1.0) > 0.02) {
-      return "Сбросьте скорость на 1.0x";
+      return en ? "Reset speed to 1.0x first" : "Сбросьте скорость на 1.0x";
     }
     if (kind === "bg_fx" && value === "color_pop" && (state.visual_fx === "noir" || state.visual_fx === "sketch")) {
-      return "Ч/Б стиль обесцветит передний план";
+      return en ? "B&W style overrides Color Pop" : "Ч/Б стиль обесцветит передний план";
     }
     if (kind === "visual_fx" && (value === "noir" || value === "sketch") && state.bg_fx === "color_pop") {
-      return "Конфликтует с Color Pop";
+      return en ? "Conflicts with Color Pop" : "Конфликтует с Color Pop";
     }
     if (kind === "bg_fx" && value === "bokeh" && (state.visual_fx === "sketch" || state.visual_fx === "pixel")) {
-      return "Стилизация перекроет размытие боке";
+      return en ? "Stylization hides background bokeh" : "Стилизация перекроет размытие боке";
     }
     if (kind === "visual_fx" && (value === "sketch" || value === "pixel") && state.bg_fx === "bokeh") {
-      return "Конфликтует с портретным боке";
+      return en ? "Conflicts with Portrait Bokeh" : "Конфликтует с портретным боке";
     }
     if (kind === "voice_clean" && state.voice_fx === "podcast") {
-      return "Чистка шума уже встроена в «Подкаст»";
+      return en ? "Cleanup is already included in Podcast" : "Чистка шума уже встроена в «Подкаст»";
     }
     return "";
   }
@@ -469,7 +684,79 @@
     minimal: "в минималистичной белой теме",
   };
 
+  var VIS_PROMPT_EN = {
+    y2k: "apply 2000s Y2K camcorder look with REC timestamp",
+    glitch: "add TikTok chromatic glitch flashes",
+    vhs: "apply retro 90s VHS tape look",
+    kodak: "apply Kodak 35mm film 3D LUT",
+    teal_orange: "apply cinema Teal & Orange color grade",
+    cyberpunk: "apply Cyberpunk neon color grade",
+    cold_edit: "apply moody cold slate color grade",
+    warm_sunset: "apply warm golden-hour sunset grade",
+    cinema: "apply high-contrast cinema filter",
+    neon: "apply vibrant neon filter",
+    noir: "make it B&W Noir",
+    fisheye: "add 0.5x fisheye wide-lens distortion",
+    dramatic_zoom: "add smooth dramatic push-in zoom",
+    comic: "stylize as a comic book",
+    sketch: "stylize as a pencil sketch",
+    pixel: "stylize as 8-bit pixel art",
+  };
+  var VOX_PROMPT_EN = {
+    podcast: "make the voice sound like a studio podcast",
+    autotune: "add smooth autotune to the voice",
+    "8d": "apply spatial 8D audio",
+    anon: "disguise the voice with a deep anonymous timbre",
+    alisa: "change voice to female (Alisa)",
+    dmitry: "change voice to male (Dmitry)",
+    child: "change voice to child",
+    demon: "make it sound like a demon",
+    chipmunk: "make it sound like a chipmunk",
+    robot: "add a robot voice effect",
+    radio: "add a walkie-talkie radio effect",
+    megaphone: "add a street megaphone effect",
+    underwater: "make it sound underwater",
+    cave: "add deep cave echo",
+  };
+  var SUB_LANG_EN = { ru: "translated to Russian", en: "translated to English", es: "translated to Spanish", de: "translated to German", fr: "translated to French", tr: "translated to Turkish", uk: "translated to Ukrainian" };
+  var WF_STYLE_EN = { wave: "live audio waveform", circle: "circular spectrum ring", bars: "frequency equalizer bars" };
+  var WF_THEME_EN = { neon: "in neon theme", fire: "in fire theme", gold: "in gold theme", minimal: "in minimal white theme" };
+
   function buildPrompt(s) {
+    if (LANG === "en") {
+      var headEn =
+        s.output_format === "voice"
+          ? "Make a voice message"
+          : s.output_format === "video"
+          ? (s.aspect_ratio ? "Make a regular video (" + s.aspect_ratio + ")" : "Make a regular video")
+          : "Make a video note";
+      var pEn = [];
+      if (s.waveform) pEn.push((WF_STYLE_EN[s.waveform_style] || "live audio waveform") + " " + (WF_THEME_EN[s.waveform_theme] || ""));
+      if (s.framing === "face_track") pEn.push("enable AI Face Tracking");
+      if (s.framing === "blur_bg") pEn.push("fit whole frame without cropping over a blurred background");
+      if (s.bg_fx === "bokeh") pEn.push("apply portrait bokeh background blur");
+      if (s.bg_fx === "color_pop") pEn.push("apply Color Pop (B&W background, color subject)");
+      if (s.bg_fx === "studio") pEn.push("replace background with a dark studio gradient");
+      if (s.face_blur === "blur") pEn.push("blur moving faces");
+      if (s.face_blur === "pixel") pEn.push("pixelate moving faces");
+      if (s.stabilize) pEn.push("stabilize camera shake");
+      if (s.visual_fx !== "none" && VIS_PROMPT_EN[s.visual_fx]) pEn.push(VIS_PROMPT_EN[s.visual_fx]);
+      if (s.voice_fx !== "none" && VOX_PROMPT_EN[s.voice_fx]) pEn.push(VOX_PROMPT_EN[s.voice_fx]);
+      if (s.voice_clean) pEn.push("clean background noise and level audio");
+      if (s.silence_cut) pEn.push("cut silent pauses");
+      if (s.slowed_reverb) pEn.push("apply Slowed + Reverb");
+      else if (Math.abs(s.speed - 1.0) > 0.02) pEn.push("set speed to " + s.speed + "x");
+      if (s.boomerang) pEn.push(s.boomerang_audio ? "apply boomerang loop with synced audio" : "apply muted boomerang loop");
+      if (s.reverse) pEn.push("reverse video and audio");
+      if (s.subtitles) {
+        var stEn = s.subtitle_style === "classic" ? "classic captions" : "karaoke captions";
+        var slEn = s.subtitle_lang && SUB_LANG_EN[s.subtitle_lang] ? " " + SUB_LANG_EN[s.subtitle_lang] : "";
+        pEn.push("add " + stEn + slEn);
+      }
+      if (!pEn.length) return headEn + " with clean standard framing.";
+      return headEn + ": " + pEn.join(", ") + ".";
+    }
+
     var head =
       s.output_format === "voice"
         ? "Сделай голосовое сообщение"
@@ -509,9 +796,9 @@
     return head + ": " + parts.join(", ") + ".";
   }
 
-  function findItemTitle(list, id) {
+  function findItemTitle(list, id, prefix) {
     for (var i = 0; i < list.length; i++) {
-      if (list[i].id === id) return list[i].icon + " " + list[i].title;
+      if (list[i].id === id) return list[i].icon + " " + L(prefix + ":" + id + ":t", list[i].title);
     }
     return id;
   }
@@ -519,39 +806,39 @@
   function buildActiveChips(s) {
     var chips = [];
     if (s.output_format === "video") {
-      chips.push({ key: "format", label: "🎞 Видео", clearPatch: null });
+      chips.push({ key: "format", label: "🎞 " + L("fmt:video:t", "Видео"), clearPatch: null });
       if (s.aspect_ratio) {
         chips.push({ key: "aspect_ratio", label: "📐 " + s.aspect_ratio, clearPatch: { aspect_ratio: "" } });
       }
     } else if (s.output_format === "voice") {
-      chips.push({ key: "format", label: "🎙 Голосовое", clearPatch: null });
+      chips.push({ key: "format", label: "🎙 " + L("fmt:voice:t", "Голосовое"), clearPatch: null });
     } else {
-      chips.push({ key: "format", label: "⭕ Кружочек", clearPatch: null });
+      chips.push({ key: "format", label: "⭕ " + L("fmt:circle:t", "Кружочек"), clearPatch: null });
     }
 
     if (s.visual_fx !== "none") {
-      chips.push({ key: "visual_fx", label: findItemTitle(VISUAL_FX, s.visual_fx), clearPatch: { visual_fx: "none" } });
+      chips.push({ key: "visual_fx", label: findItemTitle(VISUAL_FX, s.visual_fx, "vis"), clearPatch: { visual_fx: "none" } });
     }
     if (s.framing !== "crop") {
-      chips.push({ key: "framing", label: findItemTitle(FRAMING_FX, s.framing), clearPatch: { framing: "crop" } });
+      chips.push({ key: "framing", label: findItemTitle(FRAMING_FX, s.framing, "frame"), clearPatch: { framing: "crop" } });
     }
     if (s.bg_fx !== "none") {
-      chips.push({ key: "bg_fx", label: findItemTitle(BG_FX, s.bg_fx), clearPatch: { bg_fx: "none" } });
+      chips.push({ key: "bg_fx", label: findItemTitle(BG_FX, s.bg_fx, "bg"), clearPatch: { bg_fx: "none" } });
     }
     if (s.face_blur !== "none") {
-      chips.push({ key: "face_blur", label: findItemTitle(FACE_BLUR_FX, s.face_blur), clearPatch: { face_blur: "none" } });
+      chips.push({ key: "face_blur", label: findItemTitle(FACE_BLUR_FX, s.face_blur, "fblur"), clearPatch: { face_blur: "none" } });
     }
     if (s.stabilize) {
-      chips.push({ key: "stabilize", label: "📐 Стабилизация", clearPatch: { stabilize: false } });
+      chips.push({ key: "stabilize", label: ui("chip_stabilize"), clearPatch: { stabilize: false } });
     }
     if (s.voice_fx !== "none") {
-      chips.push({ key: "voice_fx", label: findItemTitle(VOICE_FX, s.voice_fx), clearPatch: { voice_fx: "none" } });
+      chips.push({ key: "voice_fx", label: findItemTitle(VOICE_FX, s.voice_fx, "vox"), clearPatch: { voice_fx: "none" } });
     }
     if (s.voice_clean) {
-      chips.push({ key: "voice_clean", label: "✨ Без шума", clearPatch: { voice_clean: false } });
+      chips.push({ key: "voice_clean", label: ui("chip_clean"), clearPatch: { voice_clean: false } });
     }
     if (s.silence_cut) {
-      chips.push({ key: "silence_cut", label: "✂️ Без пауз", clearPatch: { silence_cut: false } });
+      chips.push({ key: "silence_cut", label: ui("chip_cut"), clearPatch: { silence_cut: false } });
     }
     if (s.slowed_reverb) {
       chips.push({ key: "slowed_reverb", label: "🌙 Slowed+Reverb", clearPatch: { slowed_reverb: false } });
@@ -561,24 +848,24 @@
     if (s.boomerang) {
       chips.push({
         key: "boomerang",
-        label: "🔁 Бумеранг",
+        label: ui("chip_boom"),
         clearPatch: { boomerang: false, boomerang_audio: false },
       });
       if (s.boomerang_audio) {
         chips.push({
           key: "boomerang_audio",
-          label: "🔊 Звук бумеранга",
+          label: ui("chip_boom_aud"),
           clearPatch: { boomerang_audio: false },
         });
       }
     }
     if (s.reverse) {
-      chips.push({ key: "reverse", label: "⏪ Реверс", clearPatch: { reverse: false } });
+      chips.push({ key: "reverse", label: ui("chip_rev"), clearPatch: { reverse: false } });
     }
     if (s.subtitles) {
       chips.push({
         key: "subtitles",
-        label: "💬 Сабы" + (s.subtitle_lang ? " (" + s.subtitle_lang.toUpperCase() + ")" : ""),
+        label: ui("chip_subs") + (s.subtitle_lang ? " (" + s.subtitle_lang.toUpperCase() + ")" : ""),
         clearPatch: { subtitles: false, subtitle_lang: "" },
       });
     }
@@ -594,11 +881,11 @@
 
   function computeRenderSpeed(s) {
     var usesCv = s.framing === "face_track" || s.face_blur !== "none" || s.bg_fx !== "none" || s.visual_fx === "comic" || s.visual_fx === "sketch" || s.visual_fx === "pixel" || s.stabilize || (s.waveform && s.waveform_style === "circle");
-    if (usesCv) return { icon: "🧠", text: "AI-обработка (~6–15 сек)" };
+    if (usesCv) return { icon: "🧠", text: ui("spd_ai") };
     if (s.subtitles || ["alisa", "dmitry", "child", "anon", "autotune"].indexOf(s.voice_fx) !== -1) {
-      return { icon: "⏱", text: "Студийный рендер (~4–9 сек)" };
+      return { icon: "⏱", text: ui("spd_studio") };
     }
-    return { icon: "⚡", text: "Молниеносно (~2–4 сек)" };
+    return { icon: "⚡", text: ui("spd_fast") };
   }
 
   // Mount Builder
@@ -606,6 +893,8 @@
   if (!root) return;
 
   var recipesEl = root.querySelector("[data-builder-recipes]");
+  var recipesPrevBtn = root.querySelector("[data-recipes-prev]");
+  var recipesNextBtn = root.querySelector("[data-recipes-next]");
   var formatsEl = root.querySelector("[data-builder-formats]");
   var aspectWrapEl = root.querySelector("[data-builder-aspect-wrap]");
   var aspectsEl = root.querySelector("[data-builder-aspects]");
@@ -634,6 +923,14 @@
 
   var isWebApp = root.getAttribute("data-webapp") === "1";
   var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (isWebApp) {
+    document.documentElement.lang = LANG;
+    document.title = ui("page_title");
+    root.querySelectorAll("[data-i18n]").forEach(function (node) {
+      var k = node.getAttribute("data-i18n");
+      if (k) node.textContent = ui(k);
+    });
+  }
   var launchSrc = "";
   try {
     launchSrc = new URLSearchParams(window.location.search).get("src") || "web";
@@ -693,7 +990,7 @@
     state = res.state;
     haptic("impact", "light");
     if (res.cleared.length) {
-      showToast("Автоматически отключены несовместимые: " + res.cleared.join(", "));
+      showToast(ui("toast_cleared") + res.cleared.join(", "));
     }
     renderAll();
   }
@@ -741,6 +1038,17 @@
     return card;
   }
 
+  function updateRecipeNav() {
+    if (!recipesEl) return;
+    var maxScroll = recipesEl.scrollWidth - recipesEl.clientWidth;
+    if (recipesPrevBtn) {
+      recipesPrevBtn.classList.toggle("is-hidden", recipesEl.scrollLeft <= 4 || maxScroll <= 8);
+    }
+    if (recipesNextBtn) {
+      recipesNextBtn.classList.toggle("is-hidden", maxScroll <= 8 || recipesEl.scrollLeft >= maxScroll - 4);
+    }
+  }
+
   function renderRecipes() {
     if (!recipesEl) return;
     recipesEl.innerHTML = "";
@@ -750,14 +1058,19 @@
       btn.setAttribute("data-recipe", r.id);
       btn.appendChild(el("span", "recipe-pill-icon", r.icon));
       var txt = el("span", "recipe-pill-text");
-      txt.appendChild(el("strong", "", r.title));
-      txt.appendChild(el("small", "", r.desc));
+      txt.appendChild(el("strong", "", L("recipe:" + r.id + ":t", r.title)));
+      txt.appendChild(el("small", "", L("recipe:" + r.id + ":d", r.desc)));
       btn.appendChild(txt);
       btn.addEventListener("click", function () {
         applyPatch(r.patch, r.id);
       });
       recipesEl.appendChild(btn);
     });
+    if (typeof window.requestAnimationFrame === "function") {
+      window.requestAnimationFrame(updateRecipeNav);
+    } else {
+      updateRecipeNav();
+    }
   }
 
   function renderFormats() {
@@ -769,8 +1082,8 @@
         btn.setAttribute("data-format", f.id);
         btn.appendChild(el("span", "format-pill-icon", f.icon));
         var box = el("span", "format-pill-body");
-        box.appendChild(el("strong", "", f.title));
-        box.appendChild(el("small", "", f.desc));
+        box.appendChild(el("strong", "", L("fmt:" + f.id + ":t", f.title)));
+        box.appendChild(el("small", "", L("fmt:" + f.id + ":d", f.desc)));
         btn.appendChild(box);
         btn.addEventListener("click", function () {
           applyPatch({ output_format: f.id });
@@ -784,7 +1097,7 @@
       if (!aspectWrapEl.hidden) {
         aspectsEl.innerHTML = "";
         ASPECTS.forEach(function (ar) {
-          var b = el("button", "chip-btn" + (state.aspect_ratio === ar.id ? " is-active" : ""), ar.label);
+          var b = el("button", "chip-btn" + (state.aspect_ratio === ar.id ? " is-active" : ""), L("aspect:" + ar.id, ar.label));
           b.type = "button";
           b.addEventListener("click", function () {
             applyPatch({ aspect_ratio: ar.id });
@@ -807,7 +1120,7 @@
       btn.type = "button";
       btn.setAttribute("data-builder-tab", tab.id);
       btn.setAttribute("aria-selected", activeTab === tab.id ? "true" : "false");
-      btn.textContent = tab.icon + " " + tab.label;
+      btn.textContent = tab.icon + " " + L("tab:" + tab.id, tab.label);
       btn.addEventListener("click", function () {
         activeTab = tab.id;
         renderTabs();
@@ -822,7 +1135,7 @@
     panelEl.innerHTML = "";
 
     if (activeTab === "visual") {
-      panelEl.appendChild(el("div", "panel-hint", "Выберите один цветовой вайб или стилизацию кадра (повторный клик снимает эффект):"));
+      panelEl.appendChild(el("div", "panel-hint", ui("visual_hint")));
       var grid = el("div", "fx-grid");
       VISUAL_FX.forEach(function (item) {
         var active = state.visual_fx === item.id;
@@ -830,8 +1143,8 @@
           kind: "visual_fx",
           val: item.id,
           icon: item.icon,
-          title: item.title,
-          desc: item.desc,
+          title: L("vis:" + item.id + ":t", item.title),
+          desc: L("vis:" + item.id + ":d", item.desc),
           pro: item.pro,
           active: active,
           disabledReason: getDisabledReason("visual_fx", item.id, state),
@@ -842,7 +1155,7 @@
       });
       panelEl.appendChild(grid);
     } else if (activeTab === "frame") {
-      panelEl.appendChild(el("div", "panel-group-title", "Кадрирование видео (1 из 3)"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_framing")));
       var g1 = el("div", "fx-grid");
       FRAMING_FX.forEach(function (item) {
         var active = state.framing === item.id;
@@ -850,8 +1163,8 @@
           kind: "framing",
           val: item.id,
           icon: item.icon,
-          title: item.title,
-          desc: item.desc,
+          title: L("frame:" + item.id + ":t", item.title),
+          desc: L("frame:" + item.id + ":d", item.desc),
           pro: item.pro,
           active: active,
           disabledReason: getDisabledReason("framing", item.id, state),
@@ -862,7 +1175,7 @@
       });
       panelEl.appendChild(g1);
 
-      panelEl.appendChild(el("div", "panel-group-title", "Фон портрета — AI-сегментация (можно сочетать с цветофильтрами)"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_bg")));
       var g2 = el("div", "fx-grid");
       BG_FX.forEach(function (item) {
         var active = state.bg_fx === item.id;
@@ -870,8 +1183,8 @@
           kind: "bg_fx",
           val: item.id,
           icon: item.icon,
-          title: item.title,
-          desc: item.desc,
+          title: L("bg:" + item.id + ":t", item.title),
+          desc: L("bg:" + item.id + ":d", item.desc),
           pro: item.pro,
           active: active,
           disabledReason: getDisabledReason("bg_fx", item.id, state),
@@ -882,7 +1195,7 @@
       });
       panelEl.appendChild(g2);
 
-      panelEl.appendChild(el("div", "panel-group-title", "Приватность и стабилизация"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_privacy")));
       var g3 = el("div", "fx-grid");
       FACE_BLUR_FX.forEach(function (item) {
         var active = state.face_blur === item.id;
@@ -890,8 +1203,8 @@
           kind: "face_blur",
           val: item.id,
           icon: item.icon,
-          title: item.title,
-          desc: item.desc,
+          title: L("fblur:" + item.id + ":t", item.title),
+          desc: L("fblur:" + item.id + ":d", item.desc),
           pro: item.pro,
           active: active,
           disabledReason: getDisabledReason("face_blur", item.id, state),
@@ -904,8 +1217,8 @@
         kind: "stabilize",
         val: "true",
         icon: "📐",
-        title: "Стабилизация",
-        desc: "Убирает тряску рук при съёмке на ходу (2 прохода)",
+        title: L("extra:stabilize:t", "Стабилизация"),
+        desc: L("extra:stabilize:d", "Убирает тряску рук при съёмке на ходу (2 прохода)"),
         pro: true,
         active: state.stabilize,
         disabledReason: getDisabledReason("stabilize", true, state),
@@ -915,14 +1228,14 @@
       }));
       panelEl.appendChild(g3);
     } else if (activeTab === "voice") {
-      panelEl.appendChild(el("div", "panel-group-title", "Студийная чистка и динамика речи"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_clean")));
       var gTop = el("div", "fx-grid");
       gTop.appendChild(createFxCard({
         kind: "voice_clean",
         val: "true",
         icon: "✨",
-        title: "Чистый звук",
-        desc: "Убирает шум улицы, ветер и выравнивает громкость",
+        title: L("extra:voice_clean:t", "Чистый звук"),
+        desc: L("extra:voice_clean:d", "Убирает шум улицы, ветер и выравнивает громкость"),
         pro: true,
         active: state.voice_clean,
         disabledReason: getDisabledReason("voice_clean", true, state),
@@ -934,8 +1247,8 @@
         kind: "silence_cut",
         val: "true",
         icon: "✂️",
-        title: "Вырезать паузы",
-        desc: "Автоматически удаляет длинные заминки тишины",
+        title: L("extra:silence_cut:t", "Вырезать паузы"),
+        desc: L("extra:silence_cut:d", "Автоматически удаляет длинные заминки тишины"),
         pro: true,
         active: state.silence_cut,
         disabledReason: getDisabledReason("silence_cut", true, state),
@@ -945,7 +1258,7 @@
       }));
       panelEl.appendChild(gTop);
 
-      panelEl.appendChild(el("div", "panel-group-title", "Тембр и аудио-эффекты (1 из 14)"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_voice")));
       var gV = el("div", "fx-grid");
       VOICE_FX.forEach(function (item) {
         var active = state.voice_fx === item.id;
@@ -953,8 +1266,8 @@
           kind: "voice_fx",
           val: item.id,
           icon: item.icon,
-          title: item.title,
-          desc: item.desc,
+          title: L("vox:" + item.id + ":t", item.title),
+          desc: L("vox:" + item.id + ":d", item.desc),
           pro: item.pro,
           active: active,
           disabledReason: getDisabledReason("voice_fx", item.id, state),
@@ -965,14 +1278,14 @@
       });
       panelEl.appendChild(gV);
     } else if (activeTab === "motion") {
-      panelEl.appendChild(el("div", "panel-group-title", "Скорость воспроизведения"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_speed")));
       var spRow = el("div", "chip-btn-row");
       SPEEDS.forEach(function (sp) {
         var r = getDisabledReason("speed", sp.val, state);
         var b = el(
           "button",
           "chip-btn" + (Math.abs(state.speed - sp.val) < 0.05 && !state.slowed_reverb ? " is-active" : "") + (r ? " is-disabled" : ""),
-          sp.label
+          L("speed:" + sp.val, sp.label)
         );
         b.type = "button";
         b.setAttribute("data-fx-kind", "speed");
@@ -989,14 +1302,14 @@
       });
       panelEl.appendChild(spRow);
 
-      panelEl.appendChild(el("div", "panel-group-title", "Эффекты времени и петли"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_motion")));
       var gM = el("div", "fx-grid");
       gM.appendChild(createFxCard({
         kind: "slowed_reverb",
         val: "true",
         icon: "🌙",
-        title: "Slowed + Reverb",
-        desc: "Замедление 0.83x с понижением тона, ревербом и виньеткой",
+        title: L("extra:slowed_reverb:t", "Slowed + Reverb"),
+        desc: L("extra:slowed_reverb:d", "Замедление 0.83x с понижением тона, ревербом и виньеткой"),
         pro: true,
         active: state.slowed_reverb,
         disabledReason: getDisabledReason("slowed_reverb", true, state),
@@ -1008,8 +1321,8 @@
         kind: "boomerang",
         val: "true",
         icon: "🔁",
-        title: "Бумеранг (до 15с)",
-        desc: "Эффект туда-обратно (по умолчанию без звука)",
+        title: L("extra:boomerang:t", "Бумеранг (до 15с)"),
+        desc: L("extra:boomerang:d", "Эффект туда-обратно (по умолчанию без звука)"),
         pro: true,
         active: state.boomerang,
         disabledReason: getDisabledReason("boomerang", true, state),
@@ -1022,8 +1335,8 @@
           kind: "boomerang_audio",
           val: "true",
           icon: "🔊",
-          title: "Бумеранг со звуком",
-          desc: "Сохраняет звук вперёд + назад синхронно с видео",
+          title: L("extra:boomerang_audio:t", "Бумеранг со звуком"),
+          desc: L("extra:boomerang_audio:d", "Сохраняет звук вперёд + назад синхронно с видео"),
           pro: true,
           active: state.boomerang_audio,
           disabledReason: getDisabledReason("boomerang_audio", true, state),
@@ -1036,8 +1349,8 @@
         kind: "reverse",
         val: "true",
         icon: "⏪",
-        title: "Реверс",
-        desc: "Полная перемотка видео и звука задом наперёд",
+        title: L("extra:reverse:t", "Реверс"),
+        desc: L("extra:reverse:d", "Полная перемотка видео и звука задом наперёд"),
         pro: true,
         active: state.reverse,
         disabledReason: getDisabledReason("reverse", true, state),
@@ -1047,14 +1360,14 @@
       }));
       panelEl.appendChild(gM);
     } else if (activeTab === "subs_wave") {
-      panelEl.appendChild(el("div", "panel-group-title", "Субтитры по речи (Whisper Large v3)"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_subs")));
       var gS = el("div", "fx-grid");
       gS.appendChild(createFxCard({
         kind: "subtitles",
         val: "true",
         icon: "💬",
-        title: "Караоке-субтитры",
-        desc: "Крупные субтитры с подсветкой активного слова как в CapCut",
+        title: L("extra:subtitles:t", "Караоке-субтитры"),
+        desc: L("extra:subtitles:d", "Крупные субтитры с подсветкой активного слова как в CapCut"),
         pro: true,
         active: state.subtitles,
         disabledReason: getDisabledReason("subtitles", true, state),
@@ -1066,11 +1379,11 @@
 
       if (state.subtitles) {
         var subRow = el("div", "sub-options-box");
-        var styleLabel = el("div", "panel-sub-label", "Стиль субтитров:");
+        var styleLabel = el("div", "panel-sub-label", ui("sub_style_lbl"));
         var styleBtns = el("div", "chip-btn-row");
         [
-          { id: "karaoke", label: "✨ Караоке (подсветка слова)" },
-          { id: "classic", label: "📝 Классика (белый текст)" },
+          { id: "karaoke", label: L("sub_style:karaoke", "✨ Караоке (подсветка слова)") },
+          { id: "classic", label: L("sub_style:classic", "📝 Классика (белый текст)") },
         ].forEach(function (st) {
           var b = el("button", "chip-btn" + (state.subtitle_style === st.id ? " is-active" : ""), st.label);
           b.type = "button";
@@ -1080,11 +1393,11 @@
         subRow.appendChild(styleLabel);
         subRow.appendChild(styleBtns);
 
-        var langLabel = el("div", "panel-sub-label", "Язык субтитров:");
+        var langLabel = el("div", "panel-sub-label", ui("sub_lang_lbl"));
         var langSel = el("select", "builder-select");
-        langSel.setAttribute("aria-label", "Язык субтитров");
+        langSel.setAttribute("aria-label", ui("sub_lang_lbl"));
         SUB_LANGS.forEach(function (lg) {
-          var opt = el("option", "", lg.label);
+          var opt = el("option", "", L("sub_lang:" + lg.id, lg.label));
           opt.value = lg.id;
           if (state.subtitle_lang === lg.id) opt.selected = true;
           langSel.appendChild(opt);
@@ -1097,14 +1410,14 @@
         panelEl.appendChild(subRow);
       }
 
-      panelEl.appendChild(el("div", "panel-group-title", "Визуализатор звука (для голосовых и аудио)"));
+      panelEl.appendChild(el("div", "panel-group-title", ui("g_wave")));
       var gW = el("div", "fx-grid");
       gW.appendChild(createFxCard({
         kind: "waveform",
         val: "true",
         icon: "🌊",
-        title: "Живая аудиоволна",
-        desc: "Заменяет картинку на студийный фон с анимацией звука",
+        title: L("extra:waveform:t", "Живая аудиоволна"),
+        desc: L("extra:waveform:d", "Заменяет картинку на студийный фон с анимацией звука"),
         pro: false,
         active: state.waveform,
         disabledReason: getDisabledReason("waveform", true, state),
@@ -1116,15 +1429,15 @@
 
       if (state.waveform) {
         var wfBox = el("div", "sub-options-box");
-        wfBox.appendChild(el("div", "panel-sub-label", "Форма визуализатора:"));
+        wfBox.appendChild(el("div", "panel-sub-label", ui("wf_style_lbl")));
         var wfStyleGrid = el("div", "fx-grid");
         WF_STYLES.forEach(function (ws) {
           wfStyleGrid.appendChild(createFxCard({
             kind: "waveform_style",
             val: ws.id,
             icon: ws.icon,
-            title: ws.title,
-            desc: ws.desc,
+            title: L("wf_style:" + ws.id + ":t", ws.title),
+            desc: L("wf_style:" + ws.id + ":d", ws.desc),
             pro: ws.pro,
             active: state.waveform_style === ws.id,
             disabledReason: "",
@@ -1133,7 +1446,7 @@
         });
         wfBox.appendChild(wfStyleGrid);
 
-        wfBox.appendChild(el("div", "panel-sub-label", "Цветовая тема:"));
+        wfBox.appendChild(el("div", "panel-sub-label", ui("wf_theme_lbl")));
         var themeRow = el("div", "chip-btn-row");
         WF_THEMES.forEach(function (wt) {
           var b = el("button", "chip-btn" + (state.waveform_theme === wt.id ? " is-active" : ""));
@@ -1141,7 +1454,7 @@
           var dot = el("span", "theme-dot");
           dot.style.background = wt.color;
           b.appendChild(dot);
-          b.appendChild(document.createTextNode(" " + wt.label + (wt.pro ? " · PRO" : "")));
+          b.appendChild(document.createTextNode(" " + L("wf_theme:" + wt.id, wt.label) + (wt.pro ? " · PRO" : "")));
           b.addEventListener("click", function () { applyPatch({ waveform_theme: wt.id }); });
           themeRow.appendChild(b);
         });
@@ -1192,9 +1505,9 @@
       previewSubEl.hidden = !state.subtitles || state.output_format === "voice";
       if (!previewSubEl.hidden) {
         if (state.subtitle_style === "classic") {
-          previewSubEl.innerHTML = "<span>Субтитры точно в такт речи</span>";
+          previewSubEl.innerHTML = ui("sub_preview_classic");
         } else {
-          previewSubEl.innerHTML = "Субтитры <span class=\"karaoke-pop\">точно</span> в такт";
+          previewSubEl.innerHTML = ui("sub_preview_karaoke");
         }
       }
     }
@@ -1212,8 +1525,8 @@
         var btn = el("button", "preview-chip is-removable");
         btn.type = "button";
         btn.setAttribute("data-remove-chip", item.key);
-        btn.setAttribute("aria-label", "Отключить " + item.label);
-        btn.title = "Нажмите, чтобы отключить";
+        btn.setAttribute("aria-label", ui("remove_aria") + item.label);
+        btn.title = ui("remove_title");
         btn.appendChild(el("span", "", item.label));
         btn.appendChild(el("span", "chip-x", "×"));
         btn.addEventListener("click", function () {
@@ -1235,8 +1548,8 @@
         selectedBarEl.hidden = false;
         selectedBarEl.innerHTML = "";
         var headRow = el("div", "selected-bar-head");
-        headRow.appendChild(el("span", "selected-bar-title", "Выбрано (нажмите ×):"));
-        var clearAllBtn = el("button", "selected-bar-clear", "Очистить всё");
+        headRow.appendChild(el("span", "selected-bar-title", ui("selected_head")));
+        var clearAllBtn = el("button", "selected-bar-clear", ui("clear_all"));
         clearAllBtn.type = "button";
         clearAllBtn.addEventListener("click", function () {
           activeRecipeId = "";
@@ -1254,7 +1567,7 @@
 
     var pro = isProState(state);
     if (tierEl) {
-      tierEl.textContent = pro ? "💎 PRO-рецепт" : "✨ Бесплатно (в дневном лимите)";
+      tierEl.textContent = pro ? ui("tier_pro") : ui("tier_free");
       tierEl.className = "tier-pill " + (pro ? "tier-pill-pro" : "tier-pill-free");
     }
 
@@ -1276,7 +1589,7 @@
     if (isWebApp && tg && tg.MainButton) {
       try {
         tg.MainButton.setParams({
-          text: pro ? "🚀 Применить в боте (PRO)" : "🚀 Применить в боте",
+          text: pro ? ui("main_btn_pro") : ui("main_btn"),
           color: "#7c5cff",
           text_color: "#ffffff",
           is_active: true,
@@ -1314,12 +1627,12 @@
     var text = buildPrompt(state);
     writeClipboard(text, function () {
       haptic("notify", "success");
-      showToast("✅ Промпт скопирован — вставь его в чат с @CircleProRobot!");
+      showToast(ui("toast_copied"));
       var targetBtn = closeAfter ? copyCloseBtn : copyBtn;
       if (targetBtn) {
         var orig = targetBtn.getAttribute("data-orig-label") || targetBtn.textContent;
         targetBtn.setAttribute("data-orig-label", orig);
-        targetBtn.textContent = "✅ Скопировано!";
+        targetBtn.textContent = ui("copied_btn");
         setTimeout(function () { targetBtn.textContent = orig; }, 1800);
       }
       if (typeof window.ym === "function") {
@@ -1372,12 +1685,33 @@
     } catch (e) {}
   }
 
+  if (recipesEl) {
+    recipesEl.addEventListener("scroll", updateRecipeNav, { passive: true });
+    recipesEl.addEventListener("wheel", function (e) {
+      if (recipesEl.scrollWidth > recipesEl.clientWidth && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        recipesEl.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+    window.addEventListener("resize", updateRecipeNav);
+  }
+  if (recipesPrevBtn && recipesEl) {
+    recipesPrevBtn.addEventListener("click", function () {
+      recipesEl.scrollBy({ left: -240, behavior: "smooth" });
+    });
+  }
+  if (recipesNextBtn && recipesEl) {
+    recipesNextBtn.addEventListener("click", function () {
+      recipesEl.scrollBy({ left: 240, behavior: "smooth" });
+    });
+  }
+
   if (resetBtn) {
     resetBtn.addEventListener("click", function () {
       activeRecipeId = "";
       state = defaultState();
       renderAll();
-      showToast("Настройки сброшены до базового кружочка");
+      showToast(ui("toast_reset"));
     });
   }
 
