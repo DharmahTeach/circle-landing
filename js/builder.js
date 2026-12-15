@@ -518,24 +518,77 @@
 
   function buildActiveChips(s) {
     var chips = [];
-    if (s.output_format === "video") chips.push(s.aspect_ratio ? "🎞 Видео " + s.aspect_ratio : "🎞 Видео");
-    else if (s.output_format === "voice") chips.push("🎙 Голосовое");
-    else chips.push("⭕ Кружочек");
+    if (s.output_format === "video") {
+      chips.push({ key: "format", label: "🎞 Видео", clearPatch: null });
+      if (s.aspect_ratio) {
+        chips.push({ key: "aspect_ratio", label: "📐 " + s.aspect_ratio, clearPatch: { aspect_ratio: "" } });
+      }
+    } else if (s.output_format === "voice") {
+      chips.push({ key: "format", label: "🎙 Голосовое", clearPatch: null });
+    } else {
+      chips.push({ key: "format", label: "⭕ Кружочек", clearPatch: null });
+    }
 
-    if (s.visual_fx !== "none") chips.push(findItemTitle(VISUAL_FX, s.visual_fx));
-    if (s.framing !== "crop") chips.push(findItemTitle(FRAMING_FX, s.framing));
-    if (s.bg_fx !== "none") chips.push(findItemTitle(BG_FX, s.bg_fx));
-    if (s.face_blur !== "none") chips.push(findItemTitle(FACE_BLUR_FX, s.face_blur));
-    if (s.stabilize) chips.push("📐 Стабилизация");
-    if (s.voice_fx !== "none") chips.push(findItemTitle(VOICE_FX, s.voice_fx));
-    if (s.voice_clean) chips.push("✨ Без шума");
-    if (s.silence_cut) chips.push("✂️ Без пауз");
-    if (s.slowed_reverb) chips.push("🌙 Slowed+Reverb");
-    else if (Math.abs(s.speed - 1.0) > 0.02) chips.push("⚡ " + s.speed + "x");
-    if (s.boomerang) chips.push(s.boomerang_audio ? "🔁 Бумеранг + звук" : "🔁 Бумеранг");
-    if (s.reverse) chips.push("⏪ Реверс");
-    if (s.subtitles) chips.push("💬 Сабы" + (s.subtitle_lang ? " (" + s.subtitle_lang.toUpperCase() + ")" : ""));
-    if (s.waveform) chips.push("🌊 " + s.waveform_style + " · " + s.waveform_theme);
+    if (s.visual_fx !== "none") {
+      chips.push({ key: "visual_fx", label: findItemTitle(VISUAL_FX, s.visual_fx), clearPatch: { visual_fx: "none" } });
+    }
+    if (s.framing !== "crop") {
+      chips.push({ key: "framing", label: findItemTitle(FRAMING_FX, s.framing), clearPatch: { framing: "crop" } });
+    }
+    if (s.bg_fx !== "none") {
+      chips.push({ key: "bg_fx", label: findItemTitle(BG_FX, s.bg_fx), clearPatch: { bg_fx: "none" } });
+    }
+    if (s.face_blur !== "none") {
+      chips.push({ key: "face_blur", label: findItemTitle(FACE_BLUR_FX, s.face_blur), clearPatch: { face_blur: "none" } });
+    }
+    if (s.stabilize) {
+      chips.push({ key: "stabilize", label: "📐 Стабилизация", clearPatch: { stabilize: false } });
+    }
+    if (s.voice_fx !== "none") {
+      chips.push({ key: "voice_fx", label: findItemTitle(VOICE_FX, s.voice_fx), clearPatch: { voice_fx: "none" } });
+    }
+    if (s.voice_clean) {
+      chips.push({ key: "voice_clean", label: "✨ Без шума", clearPatch: { voice_clean: false } });
+    }
+    if (s.silence_cut) {
+      chips.push({ key: "silence_cut", label: "✂️ Без пауз", clearPatch: { silence_cut: false } });
+    }
+    if (s.slowed_reverb) {
+      chips.push({ key: "slowed_reverb", label: "🌙 Slowed+Reverb", clearPatch: { slowed_reverb: false } });
+    } else if (Math.abs(s.speed - 1.0) > 0.02) {
+      chips.push({ key: "speed", label: "⚡ " + s.speed + "x", clearPatch: { speed: 1.0 } });
+    }
+    if (s.boomerang) {
+      chips.push({
+        key: "boomerang",
+        label: "🔁 Бумеранг",
+        clearPatch: { boomerang: false, boomerang_audio: false },
+      });
+      if (s.boomerang_audio) {
+        chips.push({
+          key: "boomerang_audio",
+          label: "🔊 Звук бумеранга",
+          clearPatch: { boomerang_audio: false },
+        });
+      }
+    }
+    if (s.reverse) {
+      chips.push({ key: "reverse", label: "⏪ Реверс", clearPatch: { reverse: false } });
+    }
+    if (s.subtitles) {
+      chips.push({
+        key: "subtitles",
+        label: "💬 Сабы" + (s.subtitle_lang ? " (" + s.subtitle_lang.toUpperCase() + ")" : ""),
+        clearPatch: { subtitles: false, subtitle_lang: "" },
+      });
+    }
+    if (s.waveform) {
+      chips.push({
+        key: "waveform",
+        label: "🌊 " + s.waveform_style + " · " + s.waveform_theme,
+        clearPatch: { waveform: false },
+      });
+    }
     return chips;
   }
 
@@ -556,6 +609,7 @@
   var formatsEl = root.querySelector("[data-builder-formats]");
   var aspectWrapEl = root.querySelector("[data-builder-aspect-wrap]");
   var aspectsEl = root.querySelector("[data-builder-aspects]");
+  var selectedBarEl = root.querySelector("[data-builder-selected-bar]");
   var tabsEl = root.querySelector("[data-builder-tabs]");
   var panelEl = root.querySelector("[data-builder-panel]");
   var toastEl = root.querySelector("[data-builder-toast]");
@@ -1145,11 +1199,57 @@
       }
     }
 
-    if (chipsEl) {
-      chipsEl.innerHTML = "";
-      buildActiveChips(state).forEach(function (label) {
-        chipsEl.appendChild(el("span", "preview-chip", label));
+    function renderChipsInto(container, chips, onlyRemovable) {
+      if (!container) return;
+      container.innerHTML = "";
+      chips.forEach(function (item) {
+        if (!item.clearPatch) {
+          if (!onlyRemovable) {
+            container.appendChild(el("span", "preview-chip", item.label));
+          }
+          return;
+        }
+        var btn = el("button", "preview-chip is-removable");
+        btn.type = "button";
+        btn.setAttribute("data-remove-chip", item.key);
+        btn.setAttribute("aria-label", "Отключить " + item.label);
+        btn.title = "Нажмите, чтобы отключить";
+        btn.appendChild(el("span", "", item.label));
+        btn.appendChild(el("span", "chip-x", "×"));
+        btn.addEventListener("click", function () {
+          applyPatch(item.clearPatch);
+        });
+        container.appendChild(btn);
       });
+    }
+
+    var activeChips = buildActiveChips(state);
+    renderChipsInto(chipsEl, activeChips, false);
+
+    if (selectedBarEl) {
+      var removableChips = activeChips.filter(function (c) { return !!c.clearPatch; });
+      if (!removableChips.length) {
+        selectedBarEl.hidden = true;
+        selectedBarEl.innerHTML = "";
+      } else {
+        selectedBarEl.hidden = false;
+        selectedBarEl.innerHTML = "";
+        var headRow = el("div", "selected-bar-head");
+        headRow.appendChild(el("span", "selected-bar-title", "Выбрано (нажмите ×, чтобы отключить):"));
+        var clearAllBtn = el("button", "selected-bar-clear", "Очистить всё");
+        clearAllBtn.type = "button";
+        clearAllBtn.addEventListener("click", function () {
+          activeRecipeId = "";
+          state = defaultState();
+          haptic("impact", "light");
+          renderAll();
+        });
+        headRow.appendChild(clearAllBtn);
+        selectedBarEl.appendChild(headRow);
+        var chipsWrap = el("div", "selected-bar-chips");
+        renderChipsInto(chipsWrap, removableChips, true);
+        selectedBarEl.appendChild(chipsWrap);
+      }
     }
 
     var pro = isProState(state);
