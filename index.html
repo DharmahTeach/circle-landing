@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CirclePro — сделать кружочек в Telegram из видео и голосовых | Бот с эффектами</title>
-  <meta name="description" content="Сделайте кружочек в Telegram из любого видео в галерее или голосового за пару секунд. Караоке-субтитры, размытие лица и фона, смена голоса, VHS, Y2K, Slowed+Reverb, уборка шума и ИИ-режиссёр. 3 кружочка бесплатно каждый день.">
+  <title>Видео в кружок ТГ — сделать кружочек в Телеграм из видео | CirclePro</title>
+  <meta name="description" content="Бот для кружков в ТГ @CircleProRobot: сделайте кружочек в Телеграм из любого видео в галерее, аудио или с музыкой. Субтитры, размытие лица и фона, смена голоса. 3 бесплатно в день.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#7C5CFF">
   <meta name="format-detection" content="telephone=no">
@@ -33,8 +33,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="CirclePro">
-  <meta property="og:title" content="CirclePro — сделать кружочек в Telegram из видео и голосовых">
-  <meta property="og:description" content="Любое видео из галереи и голосовое — в стильный кружочек Telegram за пару секунд. Караоке-субтитры, размытие лица и фона, смена голоса, Y2K, VHS, уборка шума и ИИ-режиссёр.">
+  <meta property="og:title" content="Видео в кружок ТГ — сделать кружочек в Телеграм из видео | CirclePro">
+  <meta property="og:description" content="Бот для кружков в ТГ @CircleProRobot: видео из галереи, музыка и голосовые — в кружочек Телеграм за секунды. Караоке-субтитры, размытие лица и фона, смена голоса, Y2K, VHS и ИИ-режиссёр.">
   <meta property="og:url" content="https://circle.dontseekme.ru/">
   <meta property="og:image" content="https://circle.dontseekme.ru/assets/og-cover.png">
   <meta property="og:image:secure_url" content="https://circle.dontseekme.ru/assets/og-cover.png">
@@ -45,8 +45,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="CirclePro — сделать кружочек в Telegram из видео и голосовых">
-  <meta name="twitter:description" content="Делайте кружочки в Telegram с караоке-субтитрами, размытием лица и фона, сменой голоса, VHS, Y2K и ИИ-режиссёром. 3 бесплатно каждый день.">
+  <meta name="twitter:title" content="Видео в кружок ТГ — сделать кружочек в Телеграм из видео | CirclePro">
+  <meta name="twitter:description" content="Бот для кружков в ТГ @CircleProRobot: сделайте кружочек из видео в галерее, с музыкой, субтитрами, размытием лица и фона или сменой голоса. 3 бесплатно каждый день.">
   <meta name="twitter:image" content="https://circle.dontseekme.ru/assets/og-cover.png">
 
   <!-- Fonts (быстрая загрузка с display=swap) -->
@@ -54,7 +54,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/css/styles.css?v=20261218b">
+  <link rel="stylesheet" href="/css/styles.css?v=20261224a">
 
   <!-- Google Tag Manager (GTM-TZ4NLBT5) + Google Consent Mode v2 -->
   <script>
@@ -132,7 +132,7 @@
         "@type": "SoftwareApplication",
         "@id": "https://circle.dontseekme.ru/#app",
         "name": "CirclePro (@CircleProRobot)",
-        "alternateName": "CircleProRobot",
+        "alternateName": ["CircleProRobot", "Бот для кружков в ТГ", "Бот для кружочков в Телеграм"],
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Telegram, iOS, Android, Windows, macOS, Web",
         "inLanguage": ["ru", "en"],
@@ -183,6 +183,17 @@
             "availability": "https://schema.org/InStock"
           }
         ]
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://circle.dontseekme.ru/#teaser-video",
+        "name": "CirclePro — обзор бота для кружков в ТГ",
+        "description": "Короткий видео-тизер возможностей @CircleProRobot: как сделать кружочек в Телеграм из видео, добавить караоке-субтитры, сменить голос, размыть лицо и наложить эффекты.",
+        "thumbnailUrl": "https://circle.dontseekme.ru/assets/teaser-poster.webp",
+        "contentUrl": "https://circle.dontseekme.ru/assets/teaser.mp4",
+        "uploadDate": "2026-12-15",
+        "duration": "PT10S",
+        "inLanguage": "ru-RU"
       },
       {
         "@type": "HowTo",
@@ -317,6 +328,7 @@
       <nav class="main-nav" aria-label="Основная навигация" data-main-nav>
         <a href="#builder">Конструктор</a>
         <a href="#features">Возможности</a>
+        <a href="#tools">Инструменты</a>
         <a href="#how-it-works">Как работает</a>
         <a href="#pricing">Тарифы</a>
         <a href="#faq">Вопросы</a>
@@ -352,11 +364,11 @@
           </div>
 
           <h1>
-            Кружочки в Telegram из любого видео и голосового — <span class="text-gradient">за пару секунд</span>
+            Сделать кружок в ТГ из любого видео — <span class="text-gradient">кружочки в Телеграм за секунды</span>
           </h1>
 
           <p class="hero-lead">
-            Кидайте ролик из галереи, готовый кружок или голосовое — бот сделает кружочек Telegram с караоке-субтитрами, трендовым фильтром, сменой голоса, размытием лица или фона. Без установки приложений и сложного монтажа.
+            Бот превращает любое видео в кружок из галереи, готовый видеокружок или голосовое — без потери яркости с iPhone и без установки приложений. Добавляйте музыку, караоке-субтитры, размытие лица и фона, смену голоса и трендовые фильтры прямо в чате.
           </p>
 
           <div class="hero-cta">
@@ -865,6 +877,109 @@
       </div>
     </section>
 
+    <!-- DEDICATED TOOLS HUB -->
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Инструменты по задачам</span>
+          <h2 id="tools-title">Отдельные режимы CirclePro для кружков, видео и аудио</h2>
+          <p>Выберите нужную задачу — откроется подробная инструкция, реальные примеры и конструктор, уже настроенный под этот режим.</p>
+        </div>
+
+        <div class="tools-hub-grid">
+          <a class="tool-hub-card" href="/kruzhok-s-muzykoj/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">🎵</span>
+              <span class="tool-hub-pill">Музыка + волна</span>
+            </div>
+            <h3>Кружок с музыкой в ТГ</h3>
+            <p>Как отправить кружочек с треком без выключения музыки при записи: из видео со звуком или из MP3/аудио с круговым спектром.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+
+          <a class="tool-hub-card" href="/kruzhki-na-iphone/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">📱</span>
+              <span class="tool-hub-pill">iOS / HDR</span>
+            </div>
+            <h3>Кружки в ТГ на Айфоне</h3>
+            <p>Видео из галереи iPhone без тёмного экрана, обрезки краёв и лагов: сохранение ярких цветов HDR, Face Track и стабилизация.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+
+          <a class="tool-hub-card" href="/subtitry-na-video/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">💬</span>
+              <span class="tool-hub-pill">Караоке + перевод</span>
+            </div>
+            <h3>Автоматические субтитры на видео</h3>
+            <p>Караоке-субтитры с подсветкой слов и автопереводом для Reels, Shorts, YouTube и кружочков Telegram — онлайн прямо в чате.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+
+          <a class="tool-hub-card" href="/ubrat-shum/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">🎙</span>
+              <span class="tool-hub-pill">Без ветра и пауз</span>
+            </div>
+            <h3>Убрать шум с видео и аудио</h3>
+            <p>Очистка речи от ветра, улицы, кафе и шипения микрофона плюс автоматическая обрезка длинных пауз для бодрой подачи.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+
+          <a class="tool-hub-card" href="/izmenit-golos/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">🎭</span>
+              <span class="tool-hub-pill">14 тембров</span>
+            </div>
+            <h3>Изменить голос в голосовом и на видео</h3>
+            <p>Женский голос Алиса, мужской Дмитрий, Подкаст-студия, Автотюн, 8D-звук, Анонимный, Демон и ещё 7 эффектов в ТГ.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+
+          <a class="tool-hub-card" href="/razmyt-fon-na-video/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">🌫</span>
+              <span class="tool-hub-pill">Боке + Color Pop</span>
+            </div>
+            <h3>Размыть фон на видео онлайн</h3>
+            <p>Портретное размытие заднего плана (боке), чёрно-белый фон с человеком в цвете или тёмный студийный фон без хромакея.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+
+          <a class="tool-hub-card" href="/zamazat-lico-na-video/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">🕵️</span>
+              <span class="tool-hub-pill">Анонимность</span>
+            </div>
+            <h3>Замазать и размыть лицо на видео</h3>
+            <p>Автоматическая мозаика или мягкое размытие всех лиц в движении — и готовый анонимный кружочек со скрытым голосом.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+
+          <a class="tool-hub-card" href="/revers-video/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">⏪</span>
+              <span class="tool-hub-pill">Реверс + бумеранг</span>
+            </div>
+            <h3>Реверс видео и бумеранг онлайн</h3>
+            <p>Перемотка видео и звука задом наперёд и зацикленный бумеранг до 15 секунд (со звуком или без) прямо в Telegram.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+
+          <a class="tool-hub-card" href="/slowed-reverb/">
+            <div class="tool-hub-top">
+              <span class="tool-hub-icon" aria-hidden="true">🌙</span>
+              <span class="tool-hub-pill">0.83x + эхо</span>
+            </div>
+            <h3>Сделать Slowed + Reverb онлайн</h3>
+            <p>Замедление 0.83x с глубоким ревербом для песен, ночных эдитов в TikTok/Reels и атмосферных кружочков прямо с телефона.</p>
+            <span class="tool-hub-link">Открыть инструкцию →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- HOW IT WORKS -->
     <section class="section" id="how-it-works">
       <div class="container">
@@ -1132,7 +1247,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid-4">
         <div>
           <a class="brand" href="/">
             <picture>
@@ -1142,7 +1257,7 @@
             <span>Circle<span class="brand-pro">Pro</span></span>
           </a>
           <p class="footer-desc">
-            Telegram-бот для создания кружочков из видео и голосовых: караоке-субтитры, живая аудиоволна, размытие лица и фона, смена голоса, трендовые эффекты и ИИ-режиссёр.
+            Бот для кружков в ТГ и обработки видео/аудио: караоке-субтитры, музыка и живая волна, размытие лица и фона, смена голоса, уборка шума и ИИ-режиссёр.
           </p>
         </div>
 
@@ -1151,10 +1266,26 @@
           <ul class="footer-links">
             <li><a href="#builder">Конструктор</a></li>
             <li><a href="#features">Возможности</a></li>
+            <li><a href="#tools">Инструменты</a></li>
             <li><a href="#how-it-works">Как работает</a></li>
             <li><a href="#pricing">Тарифы</a></li>
             <li><a href="#faq">Частые вопросы</a></li>
             <li><a href="https://t.me/CircleProRobot?start=from_landing" target="_blank" rel="noopener noreferrer" data-goal="open_bot_footer_link">Открыть @CircleProRobot</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Инструменты</div>
+          <ul class="footer-links">
+            <li><a href="/kruzhok-s-muzykoj/">Кружок с музыкой в ТГ</a></li>
+            <li><a href="/kruzhki-na-iphone/">Кружки в ТГ на Айфоне</a></li>
+            <li><a href="/subtitry-na-video/">Субтитры на видео онлайн</a></li>
+            <li><a href="/ubrat-shum/">Убрать шум с видео и аудио</a></li>
+            <li><a href="/izmenit-golos/">Изменить голос в ТГ</a></li>
+            <li><a href="/razmyt-fon-na-video/">Размыть фон на видео</a></li>
+            <li><a href="/zamazat-lico-na-video/">Замазать лицо на видео</a></li>
+            <li><a href="/revers-video/">Реверс и бумеранг видео</a></li>
+            <li><a href="/slowed-reverb/">Сделать Slowed + Reverb</a></li>
           </ul>
         </div>
 
@@ -1253,8 +1384,8 @@
     </div>
   </div>
 
-  <script src="/js/main.js?v=20261218b" defer></script>
-  <script src="/js/builder.js?v=20261215f" defer></script>
+  <script src="/js/main.js?v=20261224a" defer></script>
+  <script src="/js/builder.js?v=20261224a" defer></script>
   <script src="/js/consent.js" defer></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/115063244" style="position:absolute; left:-9999px;" alt=""></div></noscript>
 </body>

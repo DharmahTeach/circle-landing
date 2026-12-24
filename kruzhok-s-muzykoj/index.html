@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кружок с музыкой в ТГ — как сделать кружочек с музыкой в Телеграм | CirclePro</title>
+  <meta name="description" content="Как сделать кружок с музыкой в ТГ, если при записи трек выключается: отправьте видео со звуком или MP3/аудио в @CircleProRobot и получите кружочек с живой волной или спектром.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#7C5CFF">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="canonical" href="https://circle.dontseekme.ru/kruzhok-s-muzykoj/">
+  <link rel="alternate" hreflang="ru" href="https://circle.dontseekme.ru/kruzhok-s-muzykoj/">
+  <link rel="alternate" hreflang="x-default" href="https://circle.dontseekme.ru/kruzhok-s-muzykoj/">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="120x120" href="/assets/icon-120.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="CirclePro">
+  <meta property="og:title" content="Кружок с музыкой в ТГ — как сделать кружочек с музыкой в Телеграм | CirclePro">
+  <meta property="og:description" content="Как сделать кружок с музыкой в ТГ, если при записи трек выключается: отправьте видео со звуком или MP3/аудио в @CircleProRobot и получите кружочек с живой волной или спектром.">
+  <meta property="og:url" content="https://circle.dontseekme.ru/kruzhok-s-muzykoj/">
+  <meta property="og:image" content="https://circle.dontseekme.ru/assets/og-cover.png">
+  <meta property="og:image:secure_url" content="https://circle.dontseekme.ru/assets/og-cover.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Кружок с музыкой в ТГ — CirclePro">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Кружок с музыкой в ТГ — как сделать кружочек с музыкой в Телеграм | CirclePro">
+  <meta name="twitter:description" content="Как сделать кружок с музыкой в ТГ, если при записи трек выключается: отправьте видео со звуком или MP3/аудио в @CircleProRobot и получите кружочек с живой волной или спектром.">
+  <meta name="twitter:image" content="https://circle.dontseekme.ru/assets/og-cover.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/styles.css?v=20261224a">
+
+  <!-- Google Tag Manager (GTM-TZ4NLBT5) + Google Consent Mode v2 -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function(){
+      var analyticsState = "denied";
+      var marketingState = "denied";
+      try {
+        var saved = JSON.parse(localStorage.getItem("circlepro_cookie_consent_v1") || "null");
+        if (saved && saved.analytics === true) analyticsState = "granted";
+        if (saved && saved.marketing === true) marketingState = "granted";
+      } catch (e) {}
+      gtag("consent", "default", {
+        ad_storage: marketingState,
+        ad_user_data: marketingState,
+        ad_personalization: marketingState,
+        analytics_storage: analyticsState,
+        functionality_storage: "granted",
+        security_storage: "granted",
+        wait_for_update: 500
+      });
+    })();
+    gtag("js", new Date());
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TZ4NLBT5"></script>
+  <!-- /Google Tag Manager -->
+
+  <!-- Yandex.Metrika counter (with opt-out guard from cookie settings) -->
+  <script type="text/javascript">
+    try {
+      var _c = JSON.parse(localStorage.getItem("circlepro_cookie_consent_v1") || "null");
+      if (_c && _c.analytics === false) { window["disableYaCounter115063244"] = true; }
+    } catch (e) {}
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115063244', 'ym');
+
+    ym(115063244, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <!-- /Yandex.Metrika counter -->
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://circle.dontseekme.ru/kruzhok-s-muzykoj/#webpage",
+      "url": "https://circle.dontseekme.ru/kruzhok-s-muzykoj/",
+      "name": "Кружок с музыкой в ТГ — как сделать кружочек с музыкой в Телеграм | CirclePro",
+      "description": "Как сделать кружок с музыкой в ТГ, если при записи трек выключается: отправьте видео со звуком или MP3/аудио в @CircleProRobot и получите кружочек с живой волной или спектром.",
+      "inLanguage": "ru-RU",
+      "isPartOf": {
+        "@id": "https://circle.dontseekme.ru/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://circle.dontseekme.ru/kruzhok-s-muzykoj/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://circle.dontseekme.ru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Кружок с музыкой в ТГ",
+          "item": "https://circle.dontseekme.ru/kruzhok-s-muzykoj/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://circle.dontseekme.ru/kruzhok-s-muzykoj/#howto",
+      "name": "Как сделать кружок с музыкой в Телеграм через CirclePro",
+      "description": "Пошаговая инструкция по созданию кружочка ТГ с чистой музыкой из видео или аудиофайла.",
+      "totalTime": "PT20S",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Отправьте видео или аудио",
+          "text": "Откройте @CircleProRobot и перешлите видео с музыкой, MP3/аудиофайл или голосовое сообщение (до 20 МБ)."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Выберите визуализатор или стиль",
+          "text": "Для аудио нажмите «Волна», «Круговой спектр» или «Эквалайзер» и тему; для видео выберите кадрирование и при желании субтитры или фильтр."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Перешлите готовый кружочек",
+          "text": "Через несколько секунд бот пришлёт нативный кружочек ТГ — его можно сразу отправлять в чаты, каналы и сторис."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://circle.dontseekme.ru/kruzhok-s-muzykoj/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Как сделать кружок с музыкой в ТГ, если при записи она выключается?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Не записывайте кружок напрямую через кнопку в чате. Подготовьте видео с музыкой в галерее или отправьте сам аудиофайл в @CircleProRobot — бот соберёт полноценный кружочек Telegram с чистым оригинальным звуком."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли превратить MP3 или голосовое сообщение в кружочек?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. Перешлите аудиофайл (до 20 МБ) или голосовое в @CircleProRobot — бот создаст видеокружок с живой волной, круговым спектром или эквалайзером в 4 цветовых темах: Неон, Огонь, Золото и Минимал."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Какая максимальная длина кружочка с музыкой?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "По техническим правилам Telegram видеосообщение ограничено 60 секундами. Если ваш файл длиннее, лучше заранее вырезать любимый фрагмент до минуты."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Поддерживается ли текст песни или субтитры на кружочке?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Да. В PRO-режиме можно включить караоке-субтитры с подсветкой слов в такт речи или вокалу. Бот сам определяет язык и при необходимости переведёт текст на другой язык."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит сделать кружочек с музыкой?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Базовая конвертация видео в кружок и стандартная аудиоволна входят в 3 бесплатных кружочка каждый день. При старте также даётся 1 подарочный PRO-кружок для теста спектра, караоке-субтитров и Slowed+Reverb."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Нужно ли скачивать отдельные приложения на iPhone или Android?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Нет. Всё работает прямо внутри Telegram — и сам бот, и встроенное мини-приложение конструктор эффектов."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="CirclePro — на главную">
+        <picture>
+          <source srcset="/assets/logo-192.webp" type="image/webp">
+          <img src="/assets/logo.png" alt="Логотип CirclePro" width="40" height="40">
+        </picture>
+        <span>Circle<span class="brand-pro">Pro</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация" data-main-nav>
+        <a href="/#tools">Все инструменты</a>
+        <a href="#builder">Конструктор</a>
+        <a href="#guide">Инструкция</a>
+        <a href="#faq">Вопросы</a>
+        <a href="/#pricing">Тарифы</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm header-cta-desktop"
+           href="https://t.me/CircleProRobot?start=p_wfcn"
+           target="_blank"
+           rel="noopener noreferrer"
+           data-goal="open_bot_header_kruzhok-s-muzykoj">
+          Открыть в Telegram
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" data-menu-toggle>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="seo-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="/">Главная</a>
+          <span aria-hidden="true">/</span>
+          <span>Кружок с музыкой в ТГ</span>
+        </nav>
+
+        <div class="seo-hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Музыка и аудио → кружочек ТГ</span>
+            </div>
+            <h1>Как сделать кружок с музыкой в ТГ — без выключения трека</h1>
+            <p class="hero-lead">При обычной записи видеосообщения Telegram часто ставит фоновую музыку на паузу. В @CircleProRobot эта проблема решается за секунды: отправьте готовое видео с музыкой или обычный аудиофайл (MP3, OGG, голосовое) — бот соберёт нативный кружочек с чистым звуком и красивой визуализацией.</p>
+
+            <div class="hero-cta">
+              <a class="btn btn-brand btn-lg"
+                 href="https://t.me/CircleProRobot?start=p_wfcn"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-goal="open_bot_hero_kruzhok-s-muzykoj">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.6 10.1c-1.3.5-1.2 2.4.1 2.8l4.4 1.4 1.7 5.2c.4 1.1 1.8 1.4 2.6.5l2.5-2.7 4.7 3.4c1 .7 2.4.1 2.6-1.1L21.9 4.6zM9.4 13.7l8.5-5.6-6.7 7.1-.3 3.1-1.5-4.6z"/>
+                </svg>
+                Сделать кружок с музыкой
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#builder">Настроить в конструкторе</a>
+            </div>
+
+            <ul class="hero-proof">
+              <li><span class="proof-check" aria-hidden="true">✓</span>3 базовых кружочка бесплатно в день</li>
+              <li><span class="proof-check" aria-hidden="true">✓</span>+1 PRO-попытка в подарок на старте</li>
+              <li><span class="proof-check" aria-hidden="true">✓</span>Разовые пакеты — без подписок</li>
+            </ul>
+          </div>
+
+          <aside class="seo-hero-side" aria-label="Два способа добавить музыку">
+            <div class="seo-hero-side-head">
+              <h2 class="seo-hero-side-title">Два способа добавить музыку</h2>
+              <span class="seo-hero-side-badge">До 60 сек · 20 МБ</span>
+            </div>
+          <ul class="seo-side-specs">
+            <li><span class="seo-side-icon" aria-hidden="true">🎬</span><span><strong>Из видео с треком:</strong> снимите ролик на камеру под музыку или смонтируйте — бот превратит его в кружок с сохранением звука (<a href="https://t.me/CircleProRobot?start=p_base" style="color:#c4b5fd;text-decoration:underline;">базовый рецепт</a>).</span></li>
+            <li><span class="seo-side-icon" aria-hidden="true">🌈</span><span><strong>Из аудио или голосового:</strong> отправьте трек или войс — получите пульсирующий круговой спектр, живую волну или эквалайзер.</span></li>
+            <li><span class="seo-side-icon" aria-hidden="true">🎨</span><span><strong>4 цветовые темы:</strong> Неон, Огонь, Золото и Минимал под настроение трека.</span></li>
+            <li><span class="seo-side-icon" aria-hidden="true">💬</span><span><strong>Караоке-текст сверху:</strong> в PRO-режиме можно добавить субтитры с подсветкой слов в такт вокалу.</span></li>
+          </ul>
+            <p class="seo-side-note">3 базовых кружочка с видео или волной доступны бесплатно каждый день.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRE-CONFIGURED INTERACTIVE BUILDER -->
+    <section class="section builder-section section-alt" id="builder" data-initial-state="{&quot;output_format&quot;:&quot;circle&quot;,&quot;waveform&quot;:true,&quot;waveform_style&quot;:&quot;circle&quot;,&quot;waveform_theme&quot;:&quot;neon&quot;}" data-initial-tab="subs_wave" aria-labelledby="builder-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Конструктор эффектов · уже преднастроен</span>
+          <h2 id="builder-title">Соберите свой кружок с музыкой или волной</h2>
+          <p>Конструктор уже открыт на вкладке «Субтитры и волна». Выберите форму визуализатора, цветовую тему или добавьте караоке-текст трека.</p>
+        </div>
+
+        <div class="builder-recipes-wrap">
+          <span class="builder-recipes-label">Готовые рецепты в 1 клик:</span>
+          <div class="recipes-scroller">
+            <button type="button" class="recipes-nav recipes-nav-prev is-hidden" aria-label="Scroll left" data-recipes-prev>‹</button>
+            <div class="builder-recipes" data-builder-recipes></div>
+            <button type="button" class="recipes-nav recipes-nav-next is-hidden" aria-label="Scroll right" data-recipes-next>›</button>
+          </div>
+        </div>
+
+        <div class="builder-shell">
+          <div class="builder-controls">
+            <div class="builder-formats" data-builder-formats></div>
+            <div class="builder-aspect-wrap" data-builder-aspect-wrap hidden>
+              <span class="panel-sub-label">Соотношение сторон видео:</span>
+              <div class="chip-btn-row" data-builder-aspects></div>
+            </div>
+
+            <div class="builder-selected-bar" data-builder-selected-bar hidden></div>
+            <div class="builder-tabs" role="tablist" aria-label="Категории эффектов" data-builder-tabs></div>
+            <div class="builder-toast" role="status" aria-live="polite" data-builder-toast></div>
+            <div class="builder-panel" data-builder-panel></div>
+          </div>
+
+          <aside class="builder-studio" aria-label="Предпросмотр и готовый промпт">
+            <div class="studio-preview-top">
+              <span class="tier-pill tier-pill-free" data-builder-tier>✨ Бесплатно</span>
+              <span class="speed-pill" data-builder-speed>⚡ Молниеносно</span>
+            </div>
+
+            <div class="builder-preview-box">
+              <div class="builder-stage" data-builder-stage data-fmt="circle" data-ar="orig" data-vis="none" data-framing="crop" data-bg="none" data-fblur="none" data-wf="none" data-wftheme="neon" data-slowed="0">
+                <div class="b-bg-layer"></div>
+                <div class="b-subject">
+                  <div class="b-avatar">
+                    <div class="b-head"></div>
+                    <div class="b-shoulders"></div>
+                    <div class="b-face-mask" data-builder-face hidden></div>
+                  </div>
+                </div>
+                <div class="b-hud" data-builder-hud hidden>REC ● 00:00:08</div>
+                <div class="b-wave-overlay" data-builder-wave hidden>
+                  <div class="b-wave-ring"></div>
+                  <div class="b-wave-bars">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="b-voice-bubble" data-builder-voice-preview hidden>
+                  <span class="b-voice-play">▶</span>
+                  <span class="b-voice-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="b-voice-dur">0:14</span>
+                </div>
+                <div class="b-sub-pill" data-builder-sub hidden>Субтитры <span class="karaoke-pop">точно</span> в такт</div>
+              </div>
+            </div>
+
+            <div class="builder-active-chips" data-builder-chips></div>
+
+            <label class="builder-prompt-label" for="builder-prompt-output">Готовый промпт для ИИ-режиссёра:</label>
+            <textarea id="builder-prompt-output" class="builder-prompt-textarea" rows="3" readonly data-builder-prompt></textarea>
+
+            <div class="builder-actions">
+              <button type="button" class="btn btn-primary builder-btn-copy" data-builder-copy>📋 Скопировать промпт</button>
+              <a class="btn btn-brand builder-btn-open"
+                 href="https://t.me/CircleProRobot?start=p_wfcn"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 data-builder-open
+                 data-goal="open_bot_builder_kruzhok-s-muzykoj">
+                🚀 Открыть рецепт в боте
+              </a>
+            </div>
+            <div class="builder-actions-foot">
+              <span>Можно вставить промпт в чат или сразу передать рецепт по кнопке</span>
+              <button type="button" class="builder-reset-btn" data-builder-reset>↺ Сбросить</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="builder-mobile-bar" data-builder-mobile-bar>
+          <button type="button" class="btn btn-primary btn-sm" data-builder-mobile-copy>📋 Скопировать</button>
+          <a class="btn btn-brand btn-sm"
+             href="https://t.me/CircleProRobot?start=p_wfcn"
+             target="_blank"
+             rel="noopener noreferrer"
+             data-builder-mobile-open>
+            🚀 В бот
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRACTICAL GUIDE -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Разбор способов</span>
+          <h2>Почему при записи кружка в ТГ выключается музыка и как это обойти</h2>
+          <p>Сравнение штатной записи Telegram и готовой сборки кружочка с музыкой через бота.</p>
+        </div>
+
+        <div class="seo-guide-grid">
+          <article class="seo-guide-card">
+            <h3>Почему Telegram ставит музыку на паузу</h3>
+            <p>На iPhone и Android при удержании кнопки записи кружочка система переключает микрофон в режим видеосвязи и глушит фоновые плееры (Яндекс Музыка, Spotify, Apple Music). Поэтому записать качественный трек прямо с телефона внутри ТГ получается не всегда, а звук из динамика звучит плоско и с эхом.</p>
+            <ul><li>При записи через встроенную камеру звук идёт только с микрофона телефона.</li><li>Любой шум улицы или нажатие по экрану портит звучание трека.</li><li>С готовым файлом вы получаете чистую оригинальную дорожку без пережатия воздуха.</li></ul>
+          </article>
+          <article class="seo-guide-card">
+            <h3>Способ 1: видео с наложенной музыкой → кружок</h3>
+            <p>Снимите обычное видео в приложении «Камера» или добавьте любимый фрагмент трека в галерее, затем перешлите ролик в @CircleProRobot. Бот аккуратно соберёт квадратный кружочек Телеграм до 60 секунд, сохранит чистый звук и при необходимости включит режим «без обрезки» или слежение за лицом.</p>
+            <ul><li>Подходит для вертикальных и горизонтальных роликов с телефона.</li><li>Яркие цвета с iPhone сохраняются автоматически.</li><li>Звук остаётся стерео-чистым, без фонового шума комнаты.</li></ul>
+          </article>
+          <article class="seo-guide-card">
+            <h3>Способ 2: аудиофайл или голосовое → кружок с волной</h3>
+            <p>Не хотите включать камеру? Перешлите в бот голосовое сообщение или аудиофайл до 20 МБ. CirclePro создаст анимированный видеокружок с одним из трёх визуализаторов: классическая живая волна, пульсирующий круговой спектр или ритмичный эквалайзер.</p>
+            <ul><li>4 палитры: Неон, Огонь, Золото и Минимал.</li><li>Автовыравнивание тихой записи по громкости.</li><li>Сверху можно наложить караоке-субтитры, если в треке или войсе есть речь.</li></ul>
+          </article>
+          <article class="seo-guide-card">
+            <h3>Усиление эффекта: Slowed+Reverb и субтитры</h3>
+            <p>Для атмосферных ночных кружочков в конструктор добавлен режим Slowed + Reverb (замедление 0.83x с мягким эхом) и 16 визуальных вайбов — от Y2K и VHS 90-х до холодного эдита. Все несовместимые настройки конструктор отсекает сам.</p>
+            <ul><li>Длина готового кружочка — до 60 секунд по правилам Telegram.</li><li>Если аудио длиннее минуты, удобнее обрезать нужный припев заранее.</li><li>Исходник хранится 48 часов: можно легко примерить другую тему волны.</li></ul>
+          </article>
+        </div>
+
+        <div class="seo-prompts-box">
+          <h3 class="seo-prompts-title">Примеры запросов для ИИ-режиссёра в чате @CircleProRobot</h3>
+          <div class="seo-prompt-chips">
+            <div class="seo-prompt-chip"><span>Аудио в кружок</span>«Сделай кружочек с круговым спектром в золотой теме и добавь караоке-субтитры»</div>
+            <div class="seo-prompt-chip"><span>Ночной вайб</span>«Преврати это видео с музыкой в кружок, добавь холодный эдит и Slowed + Reverb»</div>
+            <div class="seo-prompt-chip"><span>Без обрезки</span>«Сделай из этого ролика кружок целиком без обрезки на размытом фоне, сохрани музыку»</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Как это работает</span>
+          <h2>Как сделать кружок с музыкой в Телеграм через CirclePro</h2>
+          <p>Пошаговая инструкция по созданию кружочка ТГ с чистой музыкой из видео или аудиофайла.</p>
+        </div>
+
+        <ol class="steps-grid" style="list-style:none;padding:0;margin:0;">
+          <li class="step-card">
+            <div class="step-num" aria-hidden="true">1</div>
+            <h3>Отправьте видео или аудио</h3>
+            <p>Откройте @CircleProRobot и перешлите видео с музыкой, MP3/аудиофайл или голосовое сообщение (до 20 МБ).</p>
+          </li>
+          <li class="step-card">
+            <div class="step-num" aria-hidden="true">2</div>
+            <h3>Выберите визуализатор или стиль</h3>
+            <p>Для аудио нажмите «Волна», «Круговой спектр» или «Эквалайзер» и тему; для видео выберите кадрирование и при желании субтитры или фильтр.</p>
+          </li>
+          <li class="step-card">
+            <div class="step-num" aria-hidden="true">3</div>
+            <h3>Перешлите готовый кружочек</h3>
+            <p>Через несколько секунд бот пришлёт нативный кружочек ТГ — его можно сразу отправлять в чаты, каналы и сторис.</p>
+          </li>
+        </ol>
+
+        <div class="specs-strip" aria-label="Условия использования CirclePro">
+          <div class="spec-item">
+            <div class="spec-val">До 20 МБ</div>
+            <div class="spec-label">Загрузка видео, кружочков и аудиофайлов</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">60 сек / 3 мин</div>
+            <div class="spec-label">Кружочки Telegram и обычные видео</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">От 79 ₽</div>
+            <div class="spec-label">Разовые PRO-пакеты (без автопродлений)</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-val">48 часов</div>
+            <div class="spec-label">Хранение сессии или мгновенный /reset</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Частые вопросы</span>
+          <h2>Ответы о функции «Кружок с музыкой в ТГ»</h2>
+          <p>Коротко о возможностях, ограничениях и бесплатном тесте в @CircleProRobot.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Как сделать кружок с музыкой в ТГ, если при записи она выключается?</summary>
+            <div class="faq-body">
+              <p>Не записывайте кружок напрямую через кнопку в чате. Подготовьте видео с музыкой в галерее или отправьте сам аудиофайл в @CircleProRobot — бот соберёт полноценный кружочек Telegram с чистым оригинальным звуком.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли превратить MP3 или голосовое сообщение в кружочек?</summary>
+            <div class="faq-body">
+              <p>Да. Перешлите аудиофайл (до 20 МБ) или голосовое в @CircleProRobot — бот создаст видеокружок с живой волной, круговым спектром или эквалайзером в 4 цветовых темах: Неон, Огонь, Золото и Минимал.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Какая максимальная длина кружочка с музыкой?</summary>
+            <div class="faq-body">
+              <p>По техническим правилам Telegram видеосообщение ограничено 60 секундами. Если ваш файл длиннее, лучше заранее вырезать любимый фрагмент до минуты.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Поддерживается ли текст песни или субтитры на кружочке?</summary>
+            <div class="faq-body">
+              <p>Да. В PRO-режиме можно включить караоке-субтитры с подсветкой слов в такт речи или вокалу. Бот сам определяет язык и при необходимости переведёт текст на другой язык.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Сколько стоит сделать кружочек с музыкой?</summary>
+            <div class="faq-body">
+              <p>Базовая конвертация видео в кружок и стандартная аудиоволна входят в 3 бесплатных кружочка каждый день. При старте также даётся 1 подарочный PRO-кружок для теста спектра, караоке-субтитров и Slowed+Reverb.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли скачивать отдельные приложения на iPhone или Android?</summary>
+            <div class="faq-body">
+              <p>Нет. Всё работает прямо внутри Telegram — и сам бот, и встроенное мини-приложение конструктор эффектов.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED TOOLS -->
+    <section class="section section-alt" id="related">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Другие инструменты</span>
+          <h2>Что ещё умеет CirclePro</h2>
+          <p>Переходите к нужной задаче или вернитесь на <a href="/" style="color:var(--violet);font-weight:600;">главную страницу бота для кружков в ТГ</a>.</p>
+        </div>
+
+        <div class="related-tools-grid">
+          <a class="related-tool-card" href="/slowed-reverb/">
+            <strong>Сделать Slowed + Reverb</strong>
+            <p>Замедление 0.83x с глубоким эхом для песен, эдитов и атмосферных кружков.</p>
+          </a>
+          <a class="related-tool-card" href="/kruzhki-na-iphone/">
+            <strong>Кружки в ТГ на Айфоне</strong>
+            <p>Видео из галереи iPhone без тёмного экрана, потери HDR-цветов и лагов.</p>
+          </a>
+          <a class="related-tool-card" href="/subtitry-na-video/">
+            <strong>Субтитры на видео онлайн</strong>
+            <p>Автоматические караоке-субтитры с подсветкой слов и переводом для Reels и кружков.</p>
+          </a>
+          <a class="related-tool-card" href="/izmenit-golos/">
+            <strong>Изменить голос в ТГ</strong>
+            <p>14 голосовых эффектов: Алиса, Дмитрий, Подкаст, Автотюн, 8D, Анонимный и мемы.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:24px;">
+      <div class="container">
+        <div class="cta-band">
+          <div class="cta-copy">
+            <h2>Попробуйте прямо сейчас в Telegram</h2>
+            <p>1 подарочный PRO-рендер и 3 базовых кружочка каждый день уже доступны в @CircleProRobot — без подписок и установки приложений.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-brand btn-lg"
+               href="https://t.me/CircleProRobot?start=p_wfcn"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-goal="open_bot_footer_cta_kruzhok-s-muzykoj">
+              Сделать кружок с музыкой
+            </a>
+            <span class="cta-sub">iOS, Android, Windows и macOS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid-4">
+        <div>
+          <a class="brand" href="/">
+            <picture>
+              <source srcset="/assets/logo-192.webp" type="image/webp">
+              <img src="/assets/logo.png" alt="CirclePro" width="36" height="36" loading="lazy" decoding="async">
+            </picture>
+            <span>Circle<span class="brand-pro">Pro</span></span>
+          </a>
+          <p class="footer-desc">
+            Бот для кружков в ТГ и обработки видео/аудио: караоке-субтитры, музыка и живая волна, размытие лица и фона, смена голоса, уборка шума и ИИ-режиссёр.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Разделы</div>
+          <ul class="footer-links">
+            <li><a href="/">Главная</a></li>
+            <li><a href="/#builder">Конструктор</a></li>
+            <li><a href="/#features">Возможности</a></li>
+            <li><a href="/#pricing">Тарифы</a></li>
+            <li><a href="/#faq">Частые вопросы</a></li>
+            <li><a href="https://t.me/CircleProRobot?start=p_wfcn" target="_blank" rel="noopener noreferrer" data-goal="open_bot_footer_link_kruzhok-s-muzykoj">Открыть @CircleProRobot</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Инструменты</div>
+          <ul class="footer-links">
+            <li><a href="/kruzhok-s-muzykoj/">Кружок с музыкой в ТГ</a></li>
+            <li><a href="/kruzhki-na-iphone/">Кружки в ТГ на Айфоне</a></li>
+            <li><a href="/subtitry-na-video/">Субтитры на видео онлайн</a></li>
+            <li><a href="/ubrat-shum/">Убрать шум с видео и аудио</a></li>
+            <li><a href="/izmenit-golos/">Изменить голос в ТГ</a></li>
+            <li><a href="/razmyt-fon-na-video/">Размыть фон на видео</a></li>
+            <li><a href="/zamazat-lico-na-video/">Замазать лицо на видео</a></li>
+            <li><a href="/revers-video/">Реверс и бумеранг видео</a></li>
+            <li><a href="/slowed-reverb/">Сделать Slowed + Reverb</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Правовая информация</div>
+          <ul class="footer-links">
+            <li><a href="/terms.html">Пользовательское соглашение</a></li>
+            <li><a href="/privacy.html">Политика конфиденциальности</a></li>
+            <li><a href="/cookies.html">Политика использования cookie</a></li>
+            <li><button type="button" class="footer-link-btn" data-open-cookie-settings>Настройки файлов cookie</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CirclePro (circle.dontseekme.ru). Не является официальным продуктом Telegram FZ-LLC.</span>
+        <span>Бот в Telegram: <a href="https://t.me/CircleProRobot?start=p_wfcn" target="_blank" rel="noopener noreferrer" style="color:var(--violet);font-weight:600;">@CircleProRobot</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/main.js?v=20261224a" defer></script>
+  <script src="/js/builder.js?v=20261224a" defer></script>
+  <script src="/js/consent.js" defer></script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115063244" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+</body>
+</html>

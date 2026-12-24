@@ -46,6 +46,18 @@
 - Кружочек Telegram — до 60 секунд, обычное видео — до 3 минут, размер загружаемого файла — до 20 МБ.
 - Файлы сессии хранятся не дольше 48 часов (для повторного монтажа без пересылки) и удаляются мгновенно по команде `/reset` или кнопке «Очистить».
 
+## Тематические страницы и инструменты
+
+- Кружок с музыкой в ТГ (из видео со звуком или MP3/аудио с круговым спектром): https://circle.dontseekme.ru/kruzhok-s-muzykoj/
+- Кружки в ТГ на Айфоне (без потери HDR-яркости, без обрезки, Face Track и стабилизация): https://circle.dontseekme.ru/kruzhki-na-iphone/
+- Автоматические караоке-субтитры на видео, Reels, Shorts и кружочки с переводом: https://circle.dontseekme.ru/subtitry-na-video/
+- Убрать шум ветра, улицы и паузы с видео и аудио онлайн: https://circle.dontseekme.ru/ubrat-shum/
+- Изменить голос в голосовом сообщении ТГ, на видео и в кружочке (14 эффектов): https://circle.dontseekme.ru/izmenit-golos/
+- Размыть задний фон на видео (боке, Color Pop, студийный фон без хромакея): https://circle.dontseekme.ru/razmyt-fon-na-video/
+- Замазать и размыть лицо на видео в движении (мозаика, блюр, анонимный кружочек): https://circle.dontseekme.ru/zamazat-lico-na-video/
+- Реверс видео задом наперёд и бумеранг до 15 секунд онлайн: https://circle.dontseekme.ru/revers-video/
+- Сделать Slowed + Reverb онлайн для песен, ночных эдитов и кружочков: https://circle.dontseekme.ru/slowed-reverb/
+
 ## Ссылки
 
 - Telegram-бот: https://t.me/CircleProRobot

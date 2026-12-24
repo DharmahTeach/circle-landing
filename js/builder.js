@@ -964,7 +964,26 @@
   }
 
   var state = defaultState();
+  var rawInitState = root.getAttribute("data-initial-state");
+  if (rawInitState) {
+    try {
+      var parsedInitState = JSON.parse(rawInitState);
+      if (parsedInitState && typeof parsedInitState === "object") {
+        state = sanitizeState(Object.assign(defaultState(), parsedInitState)).state;
+      }
+    } catch (e) {}
+  }
+
   var activeTab = "visual";
+  var rawInitTab = (root.getAttribute("data-initial-tab") || "").trim();
+  if (rawInitTab) {
+    for (var ti = 0; ti < TABS.length; ti++) {
+      if (TABS[ti].id === rawInitTab) {
+        activeTab = rawInitTab;
+        break;
+      }
+    }
+  }
   var activeRecipeId = "";
   var toastTimer = null;
 
